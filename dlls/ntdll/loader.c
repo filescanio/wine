@@ -186,6 +186,9 @@ static RTL_BITMAP tls_bitmap;
 static RTL_BITMAP tls_expansion_bitmap;
 
 static WINE_MODREF *cached_modref;
+/* the main exe, as LdrpImageEntry on Windows: PEB->ImageBaseAddress and the module's DllBase may be changed
+ * by the application (e.g. reflective loaders), so they can't be used to look it up later */
+static WINE_MODREF *exe_modref;
 static WINE_MODREF *last_failed_modref;
 
 static LDR_DDAG_NODE *node_ntdll, *node_kernel32;
@@ -3478,10 +3481,8 @@ NTSTATUS WINAPI LdrGetDllFullName( HMODULE module, UNICODE_STRING *name )
 
     TRACE( "module %p, name %p.\n", module, name );
 
-    if (!module) module = NtCurrentTeb()->Peb->ImageBaseAddress;
-
     RtlEnterCriticalSection( &loader_section );
-    wm = get_modref( module );
+    wm = module ? get_modref( module ) : exe_modref;
     if (wm)
     {
         RtlCopyUnicodeString( name, &wm->ldr.FullDllName );
@@ -3936,7 +3937,7 @@ void WINAPI LdrShutdownThread(void)
 
     if (!NtCurrentTeb()->SkipThreadAttach)
     {
-        wm = get_modref( NtCurrentTeb()->Peb->ImageBaseAddress );
+        wm = exe_modref;
         mark = &NtCurrentTeb()->Peb->LdrData->InInitializationOrderModuleList;
         for (entry = mark->Blink; entry != mark; entry = entry->Blink)
         {
@@ -4458,7 +4459,7 @@ void loader_init( CONTEXT *context, void **entry )
 
         if (NtCurrentTeb()->WowTebOffset) init_wow64( context );
 
-        wm = build_main_module();
+        exe_modref = wm = build_main_module();
         build_ntdll_module();
 #ifdef __arm64ec__
         load_arm64ec_module();
@@ -4507,7 +4508,7 @@ void loader_init( CONTEXT *context, void **entry )
             return;
         }
 
-        wm = get_modref( NtCurrentTeb()->Peb->ImageBaseAddress );
+        wm = exe_modref;
     }
 
     NtCurrentTeb()->FlsSlots = fls_alloc_data();
