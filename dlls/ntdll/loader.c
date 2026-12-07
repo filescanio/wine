@@ -4438,8 +4438,13 @@ void loader_init( CONTEXT *context, void **entry )
         RtlInitializeBitMap( &tls_bitmap, peb->TlsBitmapBits, sizeof(peb->TlsBitmapBits) * 8 );
         RtlInitializeBitMap( &tls_expansion_bitmap, peb->TlsExpansionBitmapBits,
                              sizeof(peb->TlsExpansionBitmapBits) * 8 );
-        /* TLS index 0 is always reserved, and wow64 reserves extra TLS entries */
+        /* TLS index 0 is always reserved, and wow64 reserves extra TLS entries, in the 64-bit TEB only:
+         * a 32-bit process under wow64 gets index 1 first, as on Windows */
+#ifdef _WIN64
         RtlSetBits( peb->TlsBitmap, 0, NtCurrentTeb()->WowTebOffset ? WOW64_TLS_MAX_NUMBER : 1 );
+#else
+        RtlSetBits( peb->TlsBitmap, 0, 1 );
+#endif
         RtlSetBits( peb->TlsBitmap, NTDLL_TLS_ERRNO, 1 );
 
         if (!(tls_dirs = RtlAllocateHeap( GetProcessHeap(), HEAP_ZERO_MEMORY, tls_module_count * sizeof(*tls_dirs) )))
