@@ -363,7 +363,10 @@ static BOOL get_nt_registry_version( RTL_OSVERSIONINFOEXW *version )
             NtClose( hkey2 );
         }
 
-        /* FIXME: get wSuiteMask */
+        /* the system's suite mask, as windows' RtlGetVersion gives it: single user terminal services (a workstation's)
+         * are no terminal server */
+        version->wSuiteMask = user_shared_data->SuiteMask;
+        if (version->wSuiteMask & VER_SUITE_SINGLEUSERTS) version->wSuiteMask &= ~VER_SUITE_TERMINAL;
     }
 
     NtClose( hkey );

@@ -82,7 +82,7 @@ static const WCHAR *get_machine_wow64_dir( WORD machine )
     switch (machine)
     {
     case IMAGE_FILE_MACHINE_TARGET_HOST: return system_dir;
-    case IMAGE_FILE_MACHINE_I386:        return L"C:\\windows\\syswow64";
+    case IMAGE_FILE_MACHINE_I386:        return L"C:\\windows\\SysWOW64";
     case IMAGE_FILE_MACHINE_ARMNT:       return L"C:\\windows\\sysarm32";
     default: return NULL;
     }
