@@ -71,17 +71,29 @@ static void set_wow64_environment( WCHAR **env )
     UNICODE_STRING arch6432_strW = RTL_CONSTANT_STRING( L"PROCESSOR_ARCHITEW6432" );
     UNICODE_STRING valW = { 0, sizeof(buf), buf };
     UNICODE_STRING nameW;
-    USHORT machine = RtlImageNtHeader( NtCurrentTeb()->Peb->ImageBaseAddress )->FileHeader.Machine;
 
     /* set the PROCESSOR_ARCHITECTURE variable */
 
-    RtlSetEnvironmentVariable( env, &arch_strW, get_machine_name( current_machine, &nameW ));
     if (!is_win64 && NtCurrentTeb()->WowTebOffset)
     {
-        RtlWow64GetProcessMachines( GetCurrentProcess(), NULL, &machine );
-        RtlSetEnvironmentVariable( env, &arch6432_strW, get_machine_name( machine, &nameW ));
+        /* as Windows' WoW64 does: only an environment that has PROCESSOR_ARCHITECTURE is converted, its value
+           going to PROCESSOR_ARCHITEW6432 unless that is set, so a block given to CreateProcess without them
+           stays as it was given */
+        WCHAR buf6432[256];
+        UNICODE_STRING val6432W = { 0, sizeof(buf6432), buf6432 };
+
+        if (!RtlQueryEnvironmentVariable_U( *env, &arch_strW, &valW ))
+        {
+            if (RtlQueryEnvironmentVariable_U( *env, &arch6432_strW, &val6432W ) == STATUS_VARIABLE_NOT_FOUND)
+                RtlSetEnvironmentVariable( env, &arch6432_strW, &valW );
+            RtlSetEnvironmentVariable( env, &arch_strW, get_machine_name( current_machine, &nameW ));
+        }
     }
-    else RtlSetEnvironmentVariable( env, &arch6432_strW, NULL );
+    else
+    {
+        RtlSetEnvironmentVariable( env, &arch_strW, get_machine_name( current_machine, &nameW ));
+        RtlSetEnvironmentVariable( env, &arch6432_strW, NULL );
+    }
 
     /* set the ProgramFiles variables */
 
