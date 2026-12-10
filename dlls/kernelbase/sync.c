@@ -1459,42 +1459,49 @@ HANDLE WINAPI DECLSPEC_HOTPATCH CreateNamedPipeW( LPCWSTR name, DWORD open_mode,
 BOOL WINAPI DECLSPEC_HOTPATCH CreatePipe( HANDLE *read_pipe, HANDLE *write_pipe,
                                           SECURITY_ATTRIBUTES *sa, DWORD size )
 {
-    static unsigned int index;
-    WCHAR name[64];
-    UNICODE_STRING nt_name;
+    static const WCHAR device_name[] = L"\\Device\\NamedPipe\\";
+    UNICODE_STRING nt_name, empty_name = { 0 };
     OBJECT_ATTRIBUTES attr;
     IO_STATUS_BLOCK iosb;
     LARGE_INTEGER timeout;
+    HANDLE device;
 
     *read_pipe = *write_pipe = INVALID_HANDLE_VALUE;
 
-    attr.Length             = sizeof(attr);
-    attr.RootDirectory      = 0;
-    attr.ObjectName         = &nt_name;
-    attr.Attributes         = OBJ_CASE_INSENSITIVE | ((sa && sa->bInheritHandle) ? OBJ_INHERIT : 0);
+    /* as Windows does: the pipe has no name. It is made relative to the named pipe device, and its write end is
+       opened relative to its read end */
+    RtlInitUnicodeString( &nt_name, device_name );
+    InitializeObjectAttributes( &attr, &nt_name, OBJ_CASE_INSENSITIVE, 0, NULL );
+    if (!set_ntstatus( NtOpenFile( &device, GENERIC_READ | SYNCHRONIZE, &attr, &iosb,
+                                   FILE_SHARE_READ | FILE_SHARE_WRITE, FILE_SYNCHRONOUS_IO_NONALERT )))
+        return FALSE;
+
+    attr.RootDirectory      = device;
+    attr.ObjectName         = &empty_name;
+    attr.Attributes         = (sa && sa->bInheritHandle) ? OBJ_INHERIT : 0;
     attr.SecurityDescriptor = sa ? sa->lpSecurityDescriptor : NULL;
-    attr.SecurityQualityOfService = NULL;
 
     if (!size) size = 4096;
 
     timeout.QuadPart = (ULONGLONG)NMPWAIT_USE_DEFAULT_WAIT * -10000;
 
-    /* generate a unique pipe name (system wide) */
-    for (;;)
+    if (!set_ntstatus( NtCreateNamedPipeFile( read_pipe, GENERIC_READ | FILE_WRITE_ATTRIBUTES | SYNCHRONIZE,
+                                              &attr, &iosb, FILE_SHARE_WRITE, FILE_CREATE,
+                                              FILE_SYNCHRONOUS_IO_NONALERT,
+                                              FALSE, FALSE, FALSE, 1, size, size, &timeout )))
     {
-        swprintf( name, ARRAY_SIZE(name), L"\\??\\pipe\\Win32.Pipes.%08lu.%08u",
-                  GetCurrentProcessId(), ++index );
-        RtlInitUnicodeString( &nt_name, name );
-        if (!NtCreateNamedPipeFile( read_pipe, GENERIC_READ | FILE_WRITE_ATTRIBUTES | SYNCHRONIZE,
-                                    &attr, &iosb, FILE_SHARE_WRITE, FILE_OPEN_IF,
-                                    FILE_SYNCHRONOUS_IO_NONALERT,
-                                    FALSE, FALSE, FALSE, 1, size, size, &timeout ))
-            break;
+        *read_pipe = INVALID_HANDLE_VALUE;
+        NtClose( device );
+        return FALSE;
     }
+    NtClose( device );
+
+    attr.RootDirectory = *read_pipe;
     if (!set_ntstatus( NtOpenFile( write_pipe, GENERIC_WRITE | FILE_READ_ATTRIBUTES | SYNCHRONIZE, &attr,
                                    &iosb, 0, FILE_SYNCHRONOUS_IO_NONALERT | FILE_NON_DIRECTORY_FILE )))
     {
         NtClose( *read_pipe );
+        *read_pipe = *write_pipe = INVALID_HANDLE_VALUE;
         return FALSE;
     }
     return TRUE;
