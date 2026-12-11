@@ -100,171 +100,417 @@
     SYSCALL_ENTRY( 0x0060, NtSetValueKey, 24 ) \
     SYSCALL_ENTRY( 0x0061, NtCancelTimer, 8 ) \
     SYSCALL_ENTRY( 0x0062, NtSetTimer, 28 ) \
-    SYSCALL_ENTRY( 0x0063, NtAdjustGroupsToken, 24 ) \
-    SYSCALL_ENTRY( 0x0064, NtAlertMultipleThreadByThreadId, 16 ) \
-    SYSCALL_ENTRY( 0x0065, NtAlertResumeThread, 8 ) \
-    SYSCALL_ENTRY( 0x0066, NtAlertThread, 4 ) \
-    SYSCALL_ENTRY( 0x0067, NtAlertThreadByThreadId, 4 ) \
-    SYSCALL_ENTRY( 0x0068, NtAllocateLocallyUniqueId, 4 ) \
-    SYSCALL_ENTRY( 0x0069, NtAllocateReserveObject, 12 ) \
-    SYSCALL_ENTRY( 0x006a, NtAllocateUuids, 16 ) \
-    SYSCALL_ENTRY( 0x006b, NtAllocateVirtualMemoryEx, 28 ) \
-    SYSCALL_ENTRY( 0x006c, NtAreMappedFilesTheSame, 8 ) \
-    SYSCALL_ENTRY( 0x006d, NtAssignProcessToJobObject, 8 ) \
-    SYSCALL_ENTRY( 0x006e, NtCancelIoFileEx, 12 ) \
-    SYSCALL_ENTRY( 0x006f, NtCancelSynchronousIoFile, 12 ) \
-    SYSCALL_ENTRY( 0x0070, NtCommitTransaction, 8 ) \
-    SYSCALL_ENTRY( 0x0071, NtCompareObjects, 8 ) \
-    SYSCALL_ENTRY( 0x0072, NtCompareTokens, 12 ) \
-    SYSCALL_ENTRY( 0x0073, NtCompleteConnectPort, 4 ) \
-    SYSCALL_ENTRY( 0x0074, NtConnectPort, 32 ) \
-    SYSCALL_ENTRY( 0x0075, NtContinueEx, 8 ) \
-    SYSCALL_ENTRY( 0x0076, NtConvertBetweenAuxiliaryCounterAndPerformanceCounter, 16 ) \
-    SYSCALL_ENTRY( 0x0077, NtCreateDirectoryObject, 12 ) \
-    SYSCALL_ENTRY( 0x0078, NtCreateIoCompletion, 16 ) \
-    SYSCALL_ENTRY( 0x0079, NtCreateJobObject, 12 ) \
-    SYSCALL_ENTRY( 0x007a, NtCreateKeyTransacted, 32 ) \
-    SYSCALL_ENTRY( 0x007b, NtCreateKeyedEvent, 16 ) \
-    SYSCALL_ENTRY( 0x007c, NtCreateLowBoxToken, 36 ) \
-    SYSCALL_ENTRY( 0x007d, NtCreateMailslotFile, 32 ) \
-    SYSCALL_ENTRY( 0x007e, NtCreateMutant, 16 ) \
-    SYSCALL_ENTRY( 0x007f, NtCreateNamedPipeFile, 56 ) \
-    SYSCALL_ENTRY( 0x0080, NtCreatePagingFile, 16 ) \
-    SYSCALL_ENTRY( 0x0081, NtCreatePort, 20 ) \
-    SYSCALL_ENTRY( 0x0082, NtCreateSectionEx, 36 ) \
-    SYSCALL_ENTRY( 0x0083, NtCreateSemaphore, 20 ) \
-    SYSCALL_ENTRY( 0x0084, NtCreateSymbolicLinkObject, 16 ) \
-    SYSCALL_ENTRY( 0x0085, NtCreateThreadEx, 44 ) \
-    SYSCALL_ENTRY( 0x0086, NtCreateTimer, 16 ) \
-    SYSCALL_ENTRY( 0x0087, NtCreateToken, 52 ) \
-    SYSCALL_ENTRY( 0x0088, NtCreateTransaction, 40 ) \
-    SYSCALL_ENTRY( 0x0089, NtCreateUserProcess, 44 ) \
-    SYSCALL_ENTRY( 0x008a, NtDebugActiveProcess, 8 ) \
-    SYSCALL_ENTRY( 0x008b, NtDebugContinue, 12 ) \
-    SYSCALL_ENTRY( 0x008c, NtDeleteAtom, 4 ) \
-    SYSCALL_ENTRY( 0x008d, NtDeleteFile, 4 ) \
-    SYSCALL_ENTRY( 0x008e, NtDeleteKey, 4 ) \
-    SYSCALL_ENTRY( 0x008f, NtDeleteValueKey, 8 ) \
-    SYSCALL_ENTRY( 0x0090, NtDisplayString, 4 ) \
-    SYSCALL_ENTRY( 0x0091, NtFilterToken, 24 ) \
-    SYSCALL_ENTRY( 0x0092, NtFlushBuffersFileEx, 20 ) \
-    SYSCALL_ENTRY( 0x0093, NtFlushInstructionCache, 12 ) \
-    SYSCALL_ENTRY( 0x0094, NtFlushKey, 4 ) \
-    SYSCALL_ENTRY( 0x0095, NtFlushProcessWriteBuffers, 0 ) \
-    SYSCALL_ENTRY( 0x0096, NtFlushVirtualMemory, 16 ) \
-    SYSCALL_ENTRY( 0x0097, NtGetContextThread, 8 ) \
-    SYSCALL_ENTRY( 0x0098, NtGetCurrentProcessorNumber, 0 ) \
-    SYSCALL_ENTRY( 0x0099, NtGetNextProcess, 20 ) \
-    SYSCALL_ENTRY( 0x009a, NtGetNextThread, 24 ) \
-    SYSCALL_ENTRY( 0x009b, NtGetNlsSectionPtr, 20 ) \
-    SYSCALL_ENTRY( 0x009c, NtGetWriteWatch, 28 ) \
-    SYSCALL_ENTRY( 0x009d, NtImpersonateAnonymousToken, 4 ) \
-    SYSCALL_ENTRY( 0x009e, NtInitializeNlsFiles, 12 ) \
-    SYSCALL_ENTRY( 0x009f, NtInitiatePowerAction, 16 ) \
-    SYSCALL_ENTRY( 0x00a0, NtListenPort, 8 ) \
-    SYSCALL_ENTRY( 0x00a1, NtLoadDriver, 4 ) \
-    SYSCALL_ENTRY( 0x00a2, NtLoadKey, 8 ) \
-    SYSCALL_ENTRY( 0x00a3, NtLoadKey2, 12 ) \
-    SYSCALL_ENTRY( 0x00a4, NtLoadKeyEx, 32 ) \
-    SYSCALL_ENTRY( 0x00a5, NtLockFile, 40 ) \
-    SYSCALL_ENTRY( 0x00a6, NtCreateDebugObject, 16 ) \
-    SYSCALL_ENTRY( 0x00a7, NtLockVirtualMemory, 16 ) \
-    SYSCALL_ENTRY( 0x00a8, NtMakePermanentObject, 4 ) \
-    SYSCALL_ENTRY( 0x00a9, NtMakeTemporaryObject, 4 ) \
-    SYSCALL_ENTRY( 0x00aa, NtMapViewOfSectionEx, 36 ) \
-    SYSCALL_ENTRY( 0x00ab, NtNotifyChangeDirectoryFile, 36 ) \
-    SYSCALL_ENTRY( 0x00ac, NtNotifyChangeKey, 40 ) \
-    SYSCALL_ENTRY( 0x00ad, NtNotifyChangeMultipleKeys, 48 ) \
-    SYSCALL_ENTRY( 0x00ae, NtOpenIoCompletion, 12 ) \
-    SYSCALL_ENTRY( 0x00af, NtOpenJobObject, 12 ) \
-    SYSCALL_ENTRY( 0x00b0, NtOpenKeyEx, 16 ) \
-    SYSCALL_ENTRY( 0x00b1, NtOpenKeyTransacted, 16 ) \
-    SYSCALL_ENTRY( 0x00b2, NtOpenKeyTransactedEx, 20 ) \
-    SYSCALL_ENTRY( 0x00b3, NtOpenKeyedEvent, 12 ) \
-    SYSCALL_ENTRY( 0x00b4, NtOpenMutant, 12 ) \
-    SYSCALL_ENTRY( 0x00b5, NtOpenProcessToken, 12 ) \
-    SYSCALL_ENTRY( 0x00b6, NtOpenSemaphore, 12 ) \
-    SYSCALL_ENTRY( 0x00b7, NtOpenSymbolicLinkObject, 12 ) \
-    SYSCALL_ENTRY( 0x00b8, NtOpenThread, 16 ) \
-    SYSCALL_ENTRY( 0x00b9, NtOpenTimer, 12 ) \
-    SYSCALL_ENTRY( 0x00ba, NtPrivilegeCheck, 12 ) \
-    SYSCALL_ENTRY( 0x00bb, NtPulseEvent, 8 ) \
-    SYSCALL_ENTRY( 0x00bc, NtQueryDirectoryObject, 28 ) \
-    SYSCALL_ENTRY( 0x00bd, NtQueryEaFile, 36 ) \
-    SYSCALL_ENTRY( 0x00be, NtQueryFullAttributesFile, 8 ) \
-    SYSCALL_ENTRY( 0x00bf, NtQueryInformationAtom, 20 ) \
-    SYSCALL_ENTRY( 0x00c0, NtQueryInformationJobObject, 20 ) \
-    SYSCALL_ENTRY( 0x00c1, NtQueryInstallUILanguage, 4 ) \
-    SYSCALL_ENTRY( 0x00c2, NtQueryIoCompletion, 20 ) \
-    SYSCALL_ENTRY( 0x00c3, NtQueryLicenseValue, 20 ) \
-    SYSCALL_ENTRY( 0x00c4, NtQueryMultipleValueKey, 24 ) \
-    SYSCALL_ENTRY( 0x00c5, NtQueryMutant, 20 ) \
-    SYSCALL_ENTRY( 0x00c6, NtQuerySecurityObject, 20 ) \
-    SYSCALL_ENTRY( 0x00c7, NtQuerySemaphore, 20 ) \
-    SYSCALL_ENTRY( 0x00c8, NtQuerySymbolicLinkObject, 12 ) \
-    SYSCALL_ENTRY( 0x00c9, NtQuerySystemEnvironmentValue, 16 ) \
-    SYSCALL_ENTRY( 0x00ca, NtQuerySystemEnvironmentValueEx, 20 ) \
-    SYSCALL_ENTRY( 0x00cb, NtQuerySystemInformationEx, 24 ) \
-    SYSCALL_ENTRY( 0x00cc, NtQueryTimerResolution, 12 ) \
-    SYSCALL_ENTRY( 0x00cd, NtQueueApcThreadEx, 24 ) \
-    SYSCALL_ENTRY( 0x00ce, NtQueueApcThreadEx2, 28 ) \
-    SYSCALL_ENTRY( 0x00cf, NtRaiseException, 12 ) \
-    SYSCALL_ENTRY( 0x00d0, NtRaiseHardError, 24 ) \
-    SYSCALL_ENTRY( 0x00d1, NtRegisterThreadTerminatePort, 4 ) \
-    SYSCALL_ENTRY( 0x00d2, NtReleaseKeyedEvent, 16 ) \
-    SYSCALL_ENTRY( 0x00d3, NtRemoveIoCompletionEx, 24 ) \
-    SYSCALL_ENTRY( 0x00d4, NtRemoveProcessDebug, 8 ) \
-    SYSCALL_ENTRY( 0x00d5, NtRenameKey, 8 ) \
-    SYSCALL_ENTRY( 0x00d6, NtReplaceKey, 12 ) \
-    SYSCALL_ENTRY( 0x00d7, NtResetEvent, 8 ) \
-    SYSCALL_ENTRY( 0x00d8, NtResetWriteWatch, 12 ) \
-    SYSCALL_ENTRY( 0x00d9, NtRestoreKey, 12 ) \
-    SYSCALL_ENTRY( 0x00da, NtResumeProcess, 4 ) \
-    SYSCALL_ENTRY( 0x00db, NtRollbackTransaction, 8 ) \
-    SYSCALL_ENTRY( 0x00dc, NtSaveKey, 8 ) \
-    SYSCALL_ENTRY( 0x00dd, NtSecureConnectPort, 36 ) \
-    SYSCALL_ENTRY( 0x00de, NtSetContextThread, 8 ) \
-    SYSCALL_ENTRY( 0x00df, NtSetDebugFilterState, 12 ) \
-    SYSCALL_ENTRY( 0x00e0, NtSetDefaultLocale, 8 ) \
-    SYSCALL_ENTRY( 0x00e1, NtSetDefaultUILanguage, 4 ) \
-    SYSCALL_ENTRY( 0x00e2, NtSetEaFile, 16 ) \
-    SYSCALL_ENTRY( 0x00e3, NtSetInformationDebugObject, 20 ) \
-    SYSCALL_ENTRY( 0x00e4, NtSetInformationJobObject, 16 ) \
-    SYSCALL_ENTRY( 0x00e5, NtSetInformationKey, 16 ) \
-    SYSCALL_ENTRY( 0x00e6, NtSetInformationToken, 16 ) \
-    SYSCALL_ENTRY( 0x00e7, NtSetInformationVirtualMemory, 24 ) \
-    SYSCALL_ENTRY( 0x00e8, NtSetIntervalProfile, 8 ) \
-    SYSCALL_ENTRY( 0x00e9, NtSetIoCompletion, 20 ) \
-    SYSCALL_ENTRY( 0x00ea, NtSetIoCompletionEx, 24 ) \
-    SYSCALL_ENTRY( 0x00eb, NtSetLdtEntries, 24 ) \
-    SYSCALL_ENTRY( 0x00ec, NtSetSecurityObject, 12 ) \
-    SYSCALL_ENTRY( 0x00ed, NtSetSystemInformation, 12 ) \
-    SYSCALL_ENTRY( 0x00ee, NtSetSystemTime, 8 ) \
-    SYSCALL_ENTRY( 0x00ef, NtSetThreadExecutionState, 8 ) \
-    SYSCALL_ENTRY( 0x00f0, NtSetTimerResolution, 12 ) \
-    SYSCALL_ENTRY( 0x00f1, NtSetVolumeInformationFile, 20 ) \
-    SYSCALL_ENTRY( 0x00f2, NtShutdownSystem, 4 ) \
-    SYSCALL_ENTRY( 0x00f3, NtSignalAndWaitForSingleObject, 16 ) \
-    SYSCALL_ENTRY( 0x00f4, NtSuspendProcess, 4 ) \
-    SYSCALL_ENTRY( 0x00f5, NtSuspendThread, 8 ) \
-    SYSCALL_ENTRY( 0x00f6, NtSystemDebugControl, 24 ) \
-    SYSCALL_ENTRY( 0x00f7, NtTerminateJobObject, 8 ) \
-    SYSCALL_ENTRY( 0x00f8, NtTestAlert, 0 ) \
-    SYSCALL_ENTRY( 0x00f9, NtTraceControl, 24 ) \
-    SYSCALL_ENTRY( 0x00fa, NtUnloadDriver, 4 ) \
-    SYSCALL_ENTRY( 0x00fb, NtUnloadKey, 4 ) \
-    SYSCALL_ENTRY( 0x00fc, NtUnlockFile, 20 ) \
-    SYSCALL_ENTRY( 0x00fd, NtUnlockVirtualMemory, 16 ) \
-    SYSCALL_ENTRY( 0x00fe, NtUnmapViewOfSectionEx, 12 ) \
-    SYSCALL_ENTRY( 0x00ff, NtWaitForAlertByThreadId, 8 ) \
-    SYSCALL_ENTRY( 0x0100, NtWaitForDebugEvent, 16 ) \
-    SYSCALL_ENTRY( 0x0101, NtWaitForKeyedEvent, 16 ) \
-    SYSCALL_ENTRY( 0x0102, NtWow64AllocateVirtualMemory64, 28 ) \
-    SYSCALL_ENTRY( 0x0103, NtWow64GetNativeSystemInformation, 16 ) \
-    SYSCALL_ENTRY( 0x0104, NtWow64IsProcessorFeaturePresent, 4 ) \
-    SYSCALL_ENTRY( 0x0105, NtWow64QueryInformationProcess64, 20 ) \
-    SYSCALL_ENTRY( 0x0106, NtWow64ReadVirtualMemory64, 28 ) \
-    SYSCALL_ENTRY( 0x0107, NtWow64WriteVirtualMemory64, 28 )
+    SYSCALL_ENTRY( 0x0063, NtAccessCheckByType, 0 ) \
+    SYSCALL_ENTRY( 0x0064, NtAccessCheckByTypeResultList, 0 ) \
+    SYSCALL_ENTRY( 0x0065, NtAccessCheckByTypeResultListAndAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0066, NtAccessCheckByTypeResultListAndAuditAlarmByHandle, 0 ) \
+    SYSCALL_ENTRY( 0x0067, NtAcquireCrossVmMutant, 0 ) \
+    SYSCALL_ENTRY( 0x0068, NtAcquireProcessActivityReference, 0 ) \
+    SYSCALL_ENTRY( 0x0069, NtAddAtomEx, 0 ) \
+    SYSCALL_ENTRY( 0x006a, NtAddBootEntry, 0 ) \
+    SYSCALL_ENTRY( 0x006b, NtAddDriverEntry, 0 ) \
+    SYSCALL_ENTRY( 0x006c, NtAdjustGroupsToken, 24 ) \
+    SYSCALL_ENTRY( 0x006d, NtAdjustTokenClaimsAndDeviceGroups, 0 ) \
+    SYSCALL_ENTRY( 0x006e, NtAlertMultipleThreadByThreadId, 16 ) \
+    SYSCALL_ENTRY( 0x006f, NtAlertResumeThread, 8 ) \
+    SYSCALL_ENTRY( 0x0070, NtAlertThread, 4 ) \
+    SYSCALL_ENTRY( 0x0071, NtAlertThreadByThreadId, 4 ) \
+    SYSCALL_ENTRY( 0x0072, NtAlertThreadByThreadIdEx, 0 ) \
+    SYSCALL_ENTRY( 0x0073, NtAllocateLocallyUniqueId, 4 ) \
+    SYSCALL_ENTRY( 0x0074, NtAllocateReserveObject, 12 ) \
+    SYSCALL_ENTRY( 0x0075, NtAllocateUserPhysicalPages, 0 ) \
+    SYSCALL_ENTRY( 0x0076, NtAllocateUserPhysicalPagesEx, 0 ) \
+    SYSCALL_ENTRY( 0x0077, NtAllocateUuids, 16 ) \
+    SYSCALL_ENTRY( 0x0078, NtAllocateVirtualMemoryEx, 28 ) \
+    SYSCALL_ENTRY( 0x0079, NtAlpcAcceptConnectPort, 0 ) \
+    SYSCALL_ENTRY( 0x007a, NtAlpcCancelMessage, 0 ) \
+    SYSCALL_ENTRY( 0x007b, NtAlpcConnectPort, 0 ) \
+    SYSCALL_ENTRY( 0x007c, NtAlpcConnectPortEx, 0 ) \
+    SYSCALL_ENTRY( 0x007d, NtAlpcCreatePort, 0 ) \
+    SYSCALL_ENTRY( 0x007e, NtAlpcCreatePortSection, 0 ) \
+    SYSCALL_ENTRY( 0x007f, NtAlpcCreateResourceReserve, 0 ) \
+    SYSCALL_ENTRY( 0x0080, NtAlpcCreateSectionView, 0 ) \
+    SYSCALL_ENTRY( 0x0081, NtAlpcCreateSecurityContext, 0 ) \
+    SYSCALL_ENTRY( 0x0082, NtAlpcDeletePortSection, 0 ) \
+    SYSCALL_ENTRY( 0x0083, NtAlpcDeleteResourceReserve, 0 ) \
+    SYSCALL_ENTRY( 0x0084, NtAlpcDeleteSectionView, 0 ) \
+    SYSCALL_ENTRY( 0x0085, NtAlpcDeleteSecurityContext, 0 ) \
+    SYSCALL_ENTRY( 0x0086, NtAlpcDisconnectPort, 0 ) \
+    SYSCALL_ENTRY( 0x0087, NtAlpcImpersonateClientContainerOfPort, 0 ) \
+    SYSCALL_ENTRY( 0x0088, NtAlpcImpersonateClientOfPort, 0 ) \
+    SYSCALL_ENTRY( 0x0089, NtAlpcOpenSenderProcess, 0 ) \
+    SYSCALL_ENTRY( 0x008a, NtAlpcOpenSenderThread, 0 ) \
+    SYSCALL_ENTRY( 0x008b, NtAlpcQueryInformation, 0 ) \
+    SYSCALL_ENTRY( 0x008c, NtAlpcQueryInformationMessage, 0 ) \
+    SYSCALL_ENTRY( 0x008d, NtAlpcRevokeSecurityContext, 0 ) \
+    SYSCALL_ENTRY( 0x008e, NtAlpcSendWaitReceivePort, 0 ) \
+    SYSCALL_ENTRY( 0x008f, NtAlpcSetInformation, 0 ) \
+    SYSCALL_ENTRY( 0x0090, NtAreMappedFilesTheSame, 8 ) \
+    SYSCALL_ENTRY( 0x0091, NtAssignProcessToJobObject, 8 ) \
+    SYSCALL_ENTRY( 0x0092, NtAssociateWaitCompletionPacket, 0 ) \
+    SYSCALL_ENTRY( 0x0093, NtCallEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x0094, NtCancelIoFileEx, 12 ) \
+    SYSCALL_ENTRY( 0x0095, NtCancelSynchronousIoFile, 12 ) \
+    SYSCALL_ENTRY( 0x0096, NtCancelTimer2, 0 ) \
+    SYSCALL_ENTRY( 0x0097, NtCancelWaitCompletionPacket, 0 ) \
+    SYSCALL_ENTRY( 0x0098, NtChangeProcessState, 0 ) \
+    SYSCALL_ENTRY( 0x0099, NtChangeThreadState, 0 ) \
+    SYSCALL_ENTRY( 0x009a, NtCommitComplete, 0 ) \
+    SYSCALL_ENTRY( 0x009b, NtCommitEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x009c, NtCommitRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x009d, NtCommitTransaction, 8 ) \
+    SYSCALL_ENTRY( 0x009e, NtCompactKeys, 0 ) \
+    SYSCALL_ENTRY( 0x009f, NtCompareObjects, 8 ) \
+    SYSCALL_ENTRY( 0x00a0, NtCompareSigningLevels, 0 ) \
+    SYSCALL_ENTRY( 0x00a1, NtCompareTokens, 12 ) \
+    SYSCALL_ENTRY( 0x00a2, NtCompleteConnectPort, 4 ) \
+    SYSCALL_ENTRY( 0x00a3, NtCompressKey, 0 ) \
+    SYSCALL_ENTRY( 0x00a4, NtConnectPort, 32 ) \
+    SYSCALL_ENTRY( 0x00a5, NtContinueEx, 8 ) \
+    SYSCALL_ENTRY( 0x00a6, NtConvertBetweenAuxiliaryCounterAndPerformanceCounter, 16 ) \
+    SYSCALL_ENTRY( 0x00a7, NtCopyFileChunk, 0 ) \
+    SYSCALL_ENTRY( 0x00a8, NtCreateCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x00a9, NtCreateCrossVmEvent, 0 ) \
+    SYSCALL_ENTRY( 0x00aa, NtCreateCrossVmMutant, 0 ) \
+    SYSCALL_ENTRY( 0x00ab, NtCreateDebugObject, 16 ) \
+    SYSCALL_ENTRY( 0x00ac, NtCreateDirectoryObject, 12 ) \
+    SYSCALL_ENTRY( 0x00ad, NtCreateDirectoryObjectEx, 0 ) \
+    SYSCALL_ENTRY( 0x00ae, NtCreateEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x00af, NtCreateEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x00b0, NtCreateEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x00b1, NtCreateIRTimer, 0 ) \
+    SYSCALL_ENTRY( 0x00b2, NtCreateIoCompletion, 16 ) \
+    SYSCALL_ENTRY( 0x00b3, NtCreateIoRing, 0 ) \
+    SYSCALL_ENTRY( 0x00b4, NtCreateJobObject, 12 ) \
+    SYSCALL_ENTRY( 0x00b5, NtCreateJobSet, 0 ) \
+    SYSCALL_ENTRY( 0x00b6, NtCreateKeyTransacted, 32 ) \
+    SYSCALL_ENTRY( 0x00b7, NtCreateKeyedEvent, 16 ) \
+    SYSCALL_ENTRY( 0x00b8, NtCreateLowBoxToken, 36 ) \
+    SYSCALL_ENTRY( 0x00b9, NtCreateMailslotFile, 32 ) \
+    SYSCALL_ENTRY( 0x00ba, NtCreateMutant, 16 ) \
+    SYSCALL_ENTRY( 0x00bb, NtCreateNamedPipeFile, 56 ) \
+    SYSCALL_ENTRY( 0x00bc, NtCreatePagingFile, 16 ) \
+    SYSCALL_ENTRY( 0x00bd, NtCreatePartition, 0 ) \
+    SYSCALL_ENTRY( 0x00be, NtCreatePort, 20 ) \
+    SYSCALL_ENTRY( 0x00bf, NtCreatePrivateNamespace, 0 ) \
+    SYSCALL_ENTRY( 0x00c0, NtCreateProcess, 0 ) \
+    SYSCALL_ENTRY( 0x00c1, NtCreateProcessStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x00c2, NtCreateProfile, 0 ) \
+    SYSCALL_ENTRY( 0x00c3, NtCreateProfileEx, 0 ) \
+    SYSCALL_ENTRY( 0x00c4, NtCreateRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x00c5, NtCreateResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x00c6, NtCreateSectionEx, 36 ) \
+    SYSCALL_ENTRY( 0x00c7, NtCreateSemaphore, 20 ) \
+    SYSCALL_ENTRY( 0x00c8, NtCreateSymbolicLinkObject, 16 ) \
+    SYSCALL_ENTRY( 0x00c9, NtCreateThreadEx, 44 ) \
+    SYSCALL_ENTRY( 0x00ca, NtCreateThreadStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x00cb, NtCreateTimer, 16 ) \
+    SYSCALL_ENTRY( 0x00cc, NtCreateTimer2, 0 ) \
+    SYSCALL_ENTRY( 0x00cd, NtCreateToken, 52 ) \
+    SYSCALL_ENTRY( 0x00ce, NtCreateTokenEx, 0 ) \
+    SYSCALL_ENTRY( 0x00cf, NtCreateTransaction, 40 ) \
+    SYSCALL_ENTRY( 0x00d0, NtCreateTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x00d1, NtCreateUserProcess, 44 ) \
+    SYSCALL_ENTRY( 0x00d2, NtCreateWaitCompletionPacket, 0 ) \
+    SYSCALL_ENTRY( 0x00d3, NtCreateWaitablePort, 0 ) \
+    SYSCALL_ENTRY( 0x00d4, NtCreateWnfStateName, 0 ) \
+    SYSCALL_ENTRY( 0x00d5, NtCreateWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x00d6, NtDebugActiveProcess, 8 ) \
+    SYSCALL_ENTRY( 0x00d7, NtDebugContinue, 12 ) \
+    SYSCALL_ENTRY( 0x00d8, NtDeleteAtom, 4 ) \
+    SYSCALL_ENTRY( 0x00d9, NtDeleteBootEntry, 0 ) \
+    SYSCALL_ENTRY( 0x00da, NtDeleteDriverEntry, 0 ) \
+    SYSCALL_ENTRY( 0x00db, NtDeleteFile, 4 ) \
+    SYSCALL_ENTRY( 0x00dc, NtDeleteKey, 4 ) \
+    SYSCALL_ENTRY( 0x00dd, NtDeleteObjectAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x00de, NtDeletePrivateNamespace, 0 ) \
+    SYSCALL_ENTRY( 0x00df, NtDeleteValueKey, 8 ) \
+    SYSCALL_ENTRY( 0x00e0, NtDeleteWnfStateData, 0 ) \
+    SYSCALL_ENTRY( 0x00e1, NtDeleteWnfStateName, 0 ) \
+    SYSCALL_ENTRY( 0x00e2, NtDirectGraphicsCall, 0 ) \
+    SYSCALL_ENTRY( 0x00e3, NtDisableLastKnownGood, 0 ) \
+    SYSCALL_ENTRY( 0x00e4, NtDisplayString, 4 ) \
+    SYSCALL_ENTRY( 0x00e5, NtDrawText, 0 ) \
+    SYSCALL_ENTRY( 0x00e6, NtEnableLastKnownGood, 0 ) \
+    SYSCALL_ENTRY( 0x00e7, NtEnumerateBootEntries, 0 ) \
+    SYSCALL_ENTRY( 0x00e8, NtEnumerateDriverEntries, 0 ) \
+    SYSCALL_ENTRY( 0x00e9, NtEnumerateSystemEnvironmentValuesEx, 0 ) \
+    SYSCALL_ENTRY( 0x00ea, NtEnumerateTransactionObject, 0 ) \
+    SYSCALL_ENTRY( 0x00eb, NtExtendSection, 0 ) \
+    SYSCALL_ENTRY( 0x00ec, NtFilterBootOption, 0 ) \
+    SYSCALL_ENTRY( 0x00ed, NtFilterToken, 24 ) \
+    SYSCALL_ENTRY( 0x00ee, NtFilterTokenEx, 0 ) \
+    SYSCALL_ENTRY( 0x00ef, NtFlushBuffersFileEx, 20 ) \
+    SYSCALL_ENTRY( 0x00f0, NtFlushInstallUILanguage, 0 ) \
+    SYSCALL_ENTRY( 0x00f1, NtFlushInstructionCache, 12 ) \
+    SYSCALL_ENTRY( 0x00f2, NtFlushKey, 4 ) \
+    SYSCALL_ENTRY( 0x00f3, NtFlushProcessWriteBuffers, 0 ) \
+    SYSCALL_ENTRY( 0x00f4, NtFlushVirtualMemory, 16 ) \
+    SYSCALL_ENTRY( 0x00f5, NtFlushWriteBuffer, 0 ) \
+    SYSCALL_ENTRY( 0x00f6, NtFreeUserPhysicalPages, 0 ) \
+    SYSCALL_ENTRY( 0x00f7, NtFreezeRegistry, 0 ) \
+    SYSCALL_ENTRY( 0x00f8, NtFreezeTransactions, 0 ) \
+    SYSCALL_ENTRY( 0x00f9, NtGetCachedSigningLevel, 0 ) \
+    SYSCALL_ENTRY( 0x00fa, NtGetCompleteWnfStateSubscription, 0 ) \
+    SYSCALL_ENTRY( 0x00fb, NtGetContextThread, 8 ) \
+    SYSCALL_ENTRY( 0x00fc, NtGetCurrentProcessorNumber, 0 ) \
+    SYSCALL_ENTRY( 0x00fd, NtGetCurrentProcessorNumberEx, 0 ) \
+    SYSCALL_ENTRY( 0x00fe, NtGetDevicePowerState, 0 ) \
+    SYSCALL_ENTRY( 0x00ff, NtGetMUIRegistryInfo, 0 ) \
+    SYSCALL_ENTRY( 0x0100, NtGetNextProcess, 20 ) \
+    SYSCALL_ENTRY( 0x0101, NtGetNextThread, 24 ) \
+    SYSCALL_ENTRY( 0x0102, NtGetNlsSectionPtr, 20 ) \
+    SYSCALL_ENTRY( 0x0103, NtGetNotificationResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x0104, NtGetWriteWatch, 28 ) \
+    SYSCALL_ENTRY( 0x0105, NtImpersonateAnonymousToken, 4 ) \
+    SYSCALL_ENTRY( 0x0106, NtImpersonateThread, 0 ) \
+    SYSCALL_ENTRY( 0x0107, NtInitializeEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x0108, NtInitializeNlsFiles, 12 ) \
+    SYSCALL_ENTRY( 0x0109, NtInitializeRegistry, 0 ) \
+    SYSCALL_ENTRY( 0x010a, NtInitiatePowerAction, 16 ) \
+    SYSCALL_ENTRY( 0x010b, NtIsSystemResumeAutomatic, 0 ) \
+    SYSCALL_ENTRY( 0x010c, NtIsUILanguageComitted, 0 ) \
+    SYSCALL_ENTRY( 0x010d, NtListenPort, 8 ) \
+    SYSCALL_ENTRY( 0x010e, NtLoadDriver, 4 ) \
+    SYSCALL_ENTRY( 0x010f, NtLoadEnclaveData, 0 ) \
+    SYSCALL_ENTRY( 0x0110, NtLoadKey, 8 ) \
+    SYSCALL_ENTRY( 0x0111, NtLoadKey2, 12 ) \
+    SYSCALL_ENTRY( 0x0112, NtLoadKey3, 0 ) \
+    SYSCALL_ENTRY( 0x0113, NtLoadKeyEx, 32 ) \
+    SYSCALL_ENTRY( 0x0114, NtLockFile, 40 ) \
+    SYSCALL_ENTRY( 0x0115, NtLockProductActivationKeys, 0 ) \
+    SYSCALL_ENTRY( 0x0116, NtLockRegistryKey, 0 ) \
+    SYSCALL_ENTRY( 0x0117, NtLockVirtualMemory, 16 ) \
+    SYSCALL_ENTRY( 0x0118, NtMakePermanentObject, 4 ) \
+    SYSCALL_ENTRY( 0x0119, NtMakeTemporaryObject, 4 ) \
+    SYSCALL_ENTRY( 0x011a, NtManageHotPatch, 0 ) \
+    SYSCALL_ENTRY( 0x011b, NtManagePartition, 0 ) \
+    SYSCALL_ENTRY( 0x011c, NtManageWobTicket, 0 ) \
+    SYSCALL_ENTRY( 0x011d, NtMapCMFModule, 0 ) \
+    SYSCALL_ENTRY( 0x011e, NtMapUserPhysicalPages, 0 ) \
+    SYSCALL_ENTRY( 0x011f, NtMapViewOfSectionEx, 36 ) \
+    SYSCALL_ENTRY( 0x0120, NtModifyBootEntry, 0 ) \
+    SYSCALL_ENTRY( 0x0121, NtModifyDriverEntry, 0 ) \
+    SYSCALL_ENTRY( 0x0122, NtNotifyChangeDirectoryFile, 36 ) \
+    SYSCALL_ENTRY( 0x0123, NtNotifyChangeDirectoryFileEx, 0 ) \
+    SYSCALL_ENTRY( 0x0124, NtNotifyChangeKey, 40 ) \
+    SYSCALL_ENTRY( 0x0125, NtNotifyChangeMultipleKeys, 48 ) \
+    SYSCALL_ENTRY( 0x0126, NtNotifyChangeSession, 0 ) \
+    SYSCALL_ENTRY( 0x0127, NtOpenCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x0128, NtOpenEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0129, NtOpenEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x012a, NtOpenIoCompletion, 12 ) \
+    SYSCALL_ENTRY( 0x012b, NtOpenJobObject, 12 ) \
+    SYSCALL_ENTRY( 0x012c, NtOpenKeyEx, 16 ) \
+    SYSCALL_ENTRY( 0x012d, NtOpenKeyTransacted, 16 ) \
+    SYSCALL_ENTRY( 0x012e, NtOpenKeyTransactedEx, 20 ) \
+    SYSCALL_ENTRY( 0x012f, NtOpenKeyedEvent, 12 ) \
+    SYSCALL_ENTRY( 0x0130, NtOpenMutant, 12 ) \
+    SYSCALL_ENTRY( 0x0131, NtOpenObjectAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0132, NtOpenPartition, 0 ) \
+    SYSCALL_ENTRY( 0x0133, NtOpenPrivateNamespace, 0 ) \
+    SYSCALL_ENTRY( 0x0134, NtOpenProcessToken, 12 ) \
+    SYSCALL_ENTRY( 0x0135, NtOpenRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x0136, NtOpenResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x0137, NtOpenSemaphore, 12 ) \
+    SYSCALL_ENTRY( 0x0138, NtOpenSession, 0 ) \
+    SYSCALL_ENTRY( 0x0139, NtOpenSymbolicLinkObject, 12 ) \
+    SYSCALL_ENTRY( 0x013a, NtOpenThread, 16 ) \
+    SYSCALL_ENTRY( 0x013b, NtOpenTimer, 12 ) \
+    SYSCALL_ENTRY( 0x013c, NtOpenTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x013d, NtOpenTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x013e, NtPlugPlayControl, 0 ) \
+    SYSCALL_ENTRY( 0x013f, NtPrePrepareComplete, 0 ) \
+    SYSCALL_ENTRY( 0x0140, NtPrePrepareEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0141, NtPrepareComplete, 0 ) \
+    SYSCALL_ENTRY( 0x0142, NtPrepareEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0143, NtPrivilegeCheck, 12 ) \
+    SYSCALL_ENTRY( 0x0144, NtPrivilegeObjectAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0145, NtPrivilegedServiceAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0146, NtPropagationComplete, 0 ) \
+    SYSCALL_ENTRY( 0x0147, NtPropagationFailed, 0 ) \
+    SYSCALL_ENTRY( 0x0148, NtPssCaptureVaSpaceBulk, 0 ) \
+    SYSCALL_ENTRY( 0x0149, NtPulseEvent, 8 ) \
+    SYSCALL_ENTRY( 0x014a, NtQueryAuxiliaryCounterFrequency, 0 ) \
+    SYSCALL_ENTRY( 0x014b, NtQueryBootEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x014c, NtQueryBootOptions, 0 ) \
+    SYSCALL_ENTRY( 0x014d, NtQueryDebugFilterState, 0 ) \
+    SYSCALL_ENTRY( 0x014e, NtQueryDirectoryFileEx, 0 ) \
+    SYSCALL_ENTRY( 0x014f, NtQueryDirectoryObject, 28 ) \
+    SYSCALL_ENTRY( 0x0150, NtQueryDriverEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x0151, NtQueryEaFile, 36 ) \
+    SYSCALL_ENTRY( 0x0152, NtQueryFullAttributesFile, 8 ) \
+    SYSCALL_ENTRY( 0x0153, NtQueryInformationAtom, 20 ) \
+    SYSCALL_ENTRY( 0x0154, NtQueryInformationByName, 0 ) \
+    SYSCALL_ENTRY( 0x0155, NtQueryInformationCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x0156, NtQueryInformationEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0157, NtQueryInformationJobObject, 20 ) \
+    SYSCALL_ENTRY( 0x0158, NtQueryInformationPort, 0 ) \
+    SYSCALL_ENTRY( 0x0159, NtQueryInformationResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x015a, NtQueryInformationTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x015b, NtQueryInformationTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x015c, NtQueryInformationWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x015d, NtQueryInstallUILanguage, 4 ) \
+    SYSCALL_ENTRY( 0x015e, NtQueryIntervalProfile, 0 ) \
+    SYSCALL_ENTRY( 0x015f, NtQueryIoCompletion, 20 ) \
+    SYSCALL_ENTRY( 0x0160, NtQueryIoRingCapabilities, 0 ) \
+    SYSCALL_ENTRY( 0x0161, NtQueryLicenseValue, 20 ) \
+    SYSCALL_ENTRY( 0x0162, NtQueryMultipleValueKey, 24 ) \
+    SYSCALL_ENTRY( 0x0163, NtQueryMutant, 20 ) \
+    SYSCALL_ENTRY( 0x0164, NtQueryOpenSubKeys, 0 ) \
+    SYSCALL_ENTRY( 0x0165, NtQueryOpenSubKeysEx, 0 ) \
+    SYSCALL_ENTRY( 0x0166, NtQueryPortInformationProcess, 0 ) \
+    SYSCALL_ENTRY( 0x0167, NtQueryQuotaInformationFile, 0 ) \
+    SYSCALL_ENTRY( 0x0168, NtQuerySecurityAttributesToken, 0 ) \
+    SYSCALL_ENTRY( 0x0169, NtQuerySecurityObject, 20 ) \
+    SYSCALL_ENTRY( 0x016a, NtQuerySecurityPolicy, 0 ) \
+    SYSCALL_ENTRY( 0x016b, NtQuerySemaphore, 20 ) \
+    SYSCALL_ENTRY( 0x016c, NtQuerySymbolicLinkObject, 12 ) \
+    SYSCALL_ENTRY( 0x016d, NtQuerySystemEnvironmentValue, 16 ) \
+    SYSCALL_ENTRY( 0x016e, NtQuerySystemEnvironmentValueEx, 20 ) \
+    SYSCALL_ENTRY( 0x016f, NtQuerySystemInformationEx, 24 ) \
+    SYSCALL_ENTRY( 0x0170, NtQueryTimerResolution, 12 ) \
+    SYSCALL_ENTRY( 0x0171, NtQueryWnfStateData, 0 ) \
+    SYSCALL_ENTRY( 0x0172, NtQueryWnfStateNameInformation, 0 ) \
+    SYSCALL_ENTRY( 0x0173, NtQueueApcThreadEx, 24 ) \
+    SYSCALL_ENTRY( 0x0174, NtQueueApcThreadEx2, 28 ) \
+    SYSCALL_ENTRY( 0x0175, NtRaiseException, 12 ) \
+    SYSCALL_ENTRY( 0x0176, NtRaiseHardError, 24 ) \
+    SYSCALL_ENTRY( 0x0177, NtReadOnlyEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0178, NtReadVirtualMemoryEx, 0 ) \
+    SYSCALL_ENTRY( 0x0179, NtRecoverEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x017a, NtRecoverResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x017b, NtRecoverTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x017c, NtRegisterProtocolAddressInformation, 0 ) \
+    SYSCALL_ENTRY( 0x017d, NtRegisterThreadTerminatePort, 4 ) \
+    SYSCALL_ENTRY( 0x017e, NtReleaseKeyedEvent, 16 ) \
+    SYSCALL_ENTRY( 0x017f, NtReleaseWorkerFactoryWorker, 0 ) \
+    SYSCALL_ENTRY( 0x0180, NtRemoveIoCompletionEx, 24 ) \
+    SYSCALL_ENTRY( 0x0181, NtRemoveProcessDebug, 8 ) \
+    SYSCALL_ENTRY( 0x0182, NtRenameKey, 8 ) \
+    SYSCALL_ENTRY( 0x0183, NtRenameTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x0184, NtReplaceKey, 12 ) \
+    SYSCALL_ENTRY( 0x0185, NtReplacePartitionUnit, 0 ) \
+    SYSCALL_ENTRY( 0x0186, NtReplyWaitReplyPort, 0 ) \
+    SYSCALL_ENTRY( 0x0187, NtRequestPort, 0 ) \
+    SYSCALL_ENTRY( 0x0188, NtResetEvent, 8 ) \
+    SYSCALL_ENTRY( 0x0189, NtResetWriteWatch, 12 ) \
+    SYSCALL_ENTRY( 0x018a, NtRestoreKey, 12 ) \
+    SYSCALL_ENTRY( 0x018b, NtResumeProcess, 4 ) \
+    SYSCALL_ENTRY( 0x018c, NtRevertContainerImpersonation, 0 ) \
+    SYSCALL_ENTRY( 0x018d, NtRollbackComplete, 0 ) \
+    SYSCALL_ENTRY( 0x018e, NtRollbackEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x018f, NtRollbackRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x0190, NtRollbackTransaction, 8 ) \
+    SYSCALL_ENTRY( 0x0191, NtRollforwardTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x0192, NtSaveKey, 8 ) \
+    SYSCALL_ENTRY( 0x0193, NtSaveKeyEx, 0 ) \
+    SYSCALL_ENTRY( 0x0194, NtSaveMergedKeys, 0 ) \
+    SYSCALL_ENTRY( 0x0195, NtSecureConnectPort, 36 ) \
+    SYSCALL_ENTRY( 0x0196, NtSerializeBoot, 0 ) \
+    SYSCALL_ENTRY( 0x0197, NtSetBootEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x0198, NtSetBootOptions, 0 ) \
+    SYSCALL_ENTRY( 0x0199, NtSetCachedSigningLevel, 0 ) \
+    SYSCALL_ENTRY( 0x019a, NtSetCachedSigningLevel2, 0 ) \
+    SYSCALL_ENTRY( 0x019b, NtSetContextThread, 8 ) \
+    SYSCALL_ENTRY( 0x019c, NtSetDebugFilterState, 12 ) \
+    SYSCALL_ENTRY( 0x019d, NtSetDefaultHardErrorPort, 0 ) \
+    SYSCALL_ENTRY( 0x019e, NtSetDefaultLocale, 8 ) \
+    SYSCALL_ENTRY( 0x019f, NtSetDefaultUILanguage, 4 ) \
+    SYSCALL_ENTRY( 0x01a0, NtSetDriverEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x01a1, NtSetEaFile, 16 ) \
+    SYSCALL_ENTRY( 0x01a2, NtSetEventEx, 0 ) \
+    SYSCALL_ENTRY( 0x01a3, NtSetHighEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01a4, NtSetHighWaitLowEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01a5, NtSetIRTimer, 0 ) \
+    SYSCALL_ENTRY( 0x01a6, NtSetInformationCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x01a7, NtSetInformationDebugObject, 20 ) \
+    SYSCALL_ENTRY( 0x01a8, NtSetInformationEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x01a9, NtSetInformationIoRing, 0 ) \
+    SYSCALL_ENTRY( 0x01aa, NtSetInformationJobObject, 16 ) \
+    SYSCALL_ENTRY( 0x01ab, NtSetInformationKey, 16 ) \
+    SYSCALL_ENTRY( 0x01ac, NtSetInformationResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x01ad, NtSetInformationSymbolicLink, 0 ) \
+    SYSCALL_ENTRY( 0x01ae, NtSetInformationToken, 16 ) \
+    SYSCALL_ENTRY( 0x01af, NtSetInformationTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x01b0, NtSetInformationTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x01b1, NtSetInformationVirtualMemory, 24 ) \
+    SYSCALL_ENTRY( 0x01b2, NtSetInformationWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x01b3, NtSetIntervalProfile, 8 ) \
+    SYSCALL_ENTRY( 0x01b4, NtSetIoCompletion, 20 ) \
+    SYSCALL_ENTRY( 0x01b5, NtSetIoCompletionEx, 24 ) \
+    SYSCALL_ENTRY( 0x01b6, NtSetLdtEntries, 24 ) \
+    SYSCALL_ENTRY( 0x01b7, NtSetLowEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01b8, NtSetLowWaitHighEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01b9, NtSetQuotaInformationFile, 0 ) \
+    SYSCALL_ENTRY( 0x01ba, NtSetSecurityObject, 12 ) \
+    SYSCALL_ENTRY( 0x01bb, NtSetSystemEnvironmentValue, 0 ) \
+    SYSCALL_ENTRY( 0x01bc, NtSetSystemEnvironmentValueEx, 0 ) \
+    SYSCALL_ENTRY( 0x01bd, NtSetSystemInformation, 12 ) \
+    SYSCALL_ENTRY( 0x01be, NtSetSystemPowerState, 0 ) \
+    SYSCALL_ENTRY( 0x01bf, NtSetSystemTime, 8 ) \
+    SYSCALL_ENTRY( 0x01c0, NtSetThreadExecutionState, 8 ) \
+    SYSCALL_ENTRY( 0x01c1, NtSetTimer2, 0 ) \
+    SYSCALL_ENTRY( 0x01c2, NtSetTimerEx, 0 ) \
+    SYSCALL_ENTRY( 0x01c3, NtSetTimerResolution, 12 ) \
+    SYSCALL_ENTRY( 0x01c4, NtSetUuidSeed, 0 ) \
+    SYSCALL_ENTRY( 0x01c5, NtSetVolumeInformationFile, 20 ) \
+    SYSCALL_ENTRY( 0x01c6, NtSetWnfProcessNotificationEvent, 0 ) \
+    SYSCALL_ENTRY( 0x01c7, NtShutdownSystem, 4 ) \
+    SYSCALL_ENTRY( 0x01c8, NtShutdownWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x01c9, NtSignalAndWaitForSingleObject, 16 ) \
+    SYSCALL_ENTRY( 0x01ca, NtSinglePhaseReject, 0 ) \
+    SYSCALL_ENTRY( 0x01cb, NtStartProfile, 0 ) \
+    SYSCALL_ENTRY( 0x01cc, NtStopProfile, 0 ) \
+    SYSCALL_ENTRY( 0x01cd, NtSubmitIoRing, 0 ) \
+    SYSCALL_ENTRY( 0x01ce, NtSubscribeWnfStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x01cf, NtSuspendProcess, 4 ) \
+    SYSCALL_ENTRY( 0x01d0, NtSuspendThread, 8 ) \
+    SYSCALL_ENTRY( 0x01d1, NtSystemDebugControl, 24 ) \
+    SYSCALL_ENTRY( 0x01d2, NtTerminateEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x01d3, NtTerminateJobObject, 8 ) \
+    SYSCALL_ENTRY( 0x01d4, NtTestAlert, 0 ) \
+    SYSCALL_ENTRY( 0x01d5, NtThawRegistry, 0 ) \
+    SYSCALL_ENTRY( 0x01d6, NtThawTransactions, 0 ) \
+    SYSCALL_ENTRY( 0x01d7, NtTraceControl, 24 ) \
+    SYSCALL_ENTRY( 0x01d8, NtTranslateFilePath, 0 ) \
+    SYSCALL_ENTRY( 0x01d9, NtUmsThreadYield, 0 ) \
+    SYSCALL_ENTRY( 0x01da, NtUnloadDriver, 4 ) \
+    SYSCALL_ENTRY( 0x01db, NtUnloadKey, 4 ) \
+    SYSCALL_ENTRY( 0x01dc, NtUnloadKey2, 0 ) \
+    SYSCALL_ENTRY( 0x01dd, NtUnloadKeyEx, 0 ) \
+    SYSCALL_ENTRY( 0x01de, NtUnlockFile, 20 ) \
+    SYSCALL_ENTRY( 0x01df, NtUnlockVirtualMemory, 16 ) \
+    SYSCALL_ENTRY( 0x01e0, NtUnmapViewOfSectionEx, 12 ) \
+    SYSCALL_ENTRY( 0x01e1, NtUnsubscribeWnfStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x01e2, NtUpdateWnfStateData, 0 ) \
+    SYSCALL_ENTRY( 0x01e3, NtVdmControl, 0 ) \
+    SYSCALL_ENTRY( 0x01e4, NtWaitForAlertByThreadId, 8 ) \
+    SYSCALL_ENTRY( 0x01e5, NtWaitForDebugEvent, 16 ) \
+    SYSCALL_ENTRY( 0x01e6, NtWaitForKeyedEvent, 16 ) \
+    SYSCALL_ENTRY( 0x01e7, NtWaitForWorkViaWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x01e8, NtWaitHighEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01e9, NtWaitLowEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01ea, NtWow64CsrClientConnectToServer, 0 ) \
+    SYSCALL_ENTRY( 0x01eb, NtWow64CsrIdentifyAlertableThread, 0 ) \
+    SYSCALL_ENTRY( 0x01ec, NtWow64CsrClientCallServer, 0 ) \
+    SYSCALL_ENTRY( 0x01ed, NtWow64CsrAllocateCaptureBuffer, 0 ) \
+    SYSCALL_ENTRY( 0x01ee, NtWow64CsrFreeCaptureBuffer, 0 ) \
+    SYSCALL_ENTRY( 0x01ef, NtWow64CsrAllocateMessagePointer, 0 ) \
+    SYSCALL_ENTRY( 0x01f0, NtWow64CsrCaptureMessageBuffer, 0 ) \
+    SYSCALL_ENTRY( 0x01f1, NtWow64CsrCaptureMessageString, 0 ) \
+    SYSCALL_ENTRY( 0x01f2, NtWow64CsrGetProcessId, 0 ) \
+    SYSCALL_ENTRY( 0x01f3, NtWow64CsrVerifyRegion, 0 ) \
+    SYSCALL_ENTRY( 0x01f4, NtWow64DebuggerCall, 0 ) \
+    SYSCALL_ENTRY( 0x01f5, NtWow64GetCurrentProcessorNumberEx, 0 ) \
+    SYSCALL_ENTRY( 0x01f6, NtWow64GetNativeSystemInformation, 16 ) \
+    SYSCALL_ENTRY( 0x01f7, NtWow64QueryInformationProcess64, 20 ) \
+    SYSCALL_ENTRY( 0x01f8, NtWow64AllocateVirtualMemory64, 28 ) \
+    SYSCALL_ENTRY( 0x01f9, NtWow64ReadVirtualMemory64, 28 ) \
+    SYSCALL_ENTRY( 0x01fa, NtWow64WriteVirtualMemory64, 28 ) \
+    SYSCALL_ENTRY( 0x01fb, NtWow64CallFunction64, 0 ) \
+    SYSCALL_ENTRY( 0x01fc, NtWow64IsProcessorFeaturePresent, 4 ) \
+    SYSCALL_ENTRY( 0x01fd, NtWow64GetCurrentProcessorNumber, 0 )
 #ifdef _WIN64
 #define ALL_SYSCALLS \
     SYSCALL_ENTRY( 0x0000, NtAccessCheck, 64 ) \
@@ -366,174 +612,652 @@
     SYSCALL_ENTRY( 0x0060, NtSetValueKey, 48 ) \
     SYSCALL_ENTRY( 0x0061, NtCancelTimer, 16 ) \
     SYSCALL_ENTRY( 0x0062, NtSetTimer, 56 ) \
-    SYSCALL_ENTRY( 0x0063, NtAdjustGroupsToken, 48 ) \
-    SYSCALL_ENTRY( 0x0064, NtAlertMultipleThreadByThreadId, 32 ) \
-    SYSCALL_ENTRY( 0x0065, NtAlertResumeThread, 16 ) \
-    SYSCALL_ENTRY( 0x0066, NtAlertThread, 8 ) \
-    SYSCALL_ENTRY( 0x0067, NtAlertThreadByThreadId, 8 ) \
-    SYSCALL_ENTRY( 0x0068, NtAllocateLocallyUniqueId, 8 ) \
-    SYSCALL_ENTRY( 0x0069, NtAllocateReserveObject, 24 ) \
-    SYSCALL_ENTRY( 0x006a, NtAllocateUuids, 32 ) \
-    SYSCALL_ENTRY( 0x006b, NtAllocateVirtualMemoryEx, 56 ) \
-    SYSCALL_ENTRY( 0x006c, NtAreMappedFilesTheSame, 16 ) \
-    SYSCALL_ENTRY( 0x006d, NtAssignProcessToJobObject, 16 ) \
-    SYSCALL_ENTRY( 0x006e, NtCancelIoFileEx, 24 ) \
-    SYSCALL_ENTRY( 0x006f, NtCancelSynchronousIoFile, 24 ) \
-    SYSCALL_ENTRY( 0x0070, NtCommitTransaction, 16 ) \
-    SYSCALL_ENTRY( 0x0071, NtCompareObjects, 16 ) \
-    SYSCALL_ENTRY( 0x0072, NtCompareTokens, 24 ) \
-    SYSCALL_ENTRY( 0x0073, NtCompleteConnectPort, 8 ) \
-    SYSCALL_ENTRY( 0x0074, NtConnectPort, 64 ) \
-    SYSCALL_ENTRY( 0x0075, NtContinueEx, 16 ) \
-    SYSCALL_ENTRY( 0x0076, NtConvertBetweenAuxiliaryCounterAndPerformanceCounter, 32 ) \
-    SYSCALL_ENTRY( 0x0077, NtCreateDirectoryObject, 24 ) \
-    SYSCALL_ENTRY( 0x0078, NtCreateIoCompletion, 32 ) \
-    SYSCALL_ENTRY( 0x0079, NtCreateJobObject, 24 ) \
-    SYSCALL_ENTRY( 0x007a, NtCreateKeyTransacted, 64 ) \
-    SYSCALL_ENTRY( 0x007b, NtCreateKeyedEvent, 32 ) \
-    SYSCALL_ENTRY( 0x007c, NtCreateLowBoxToken, 72 ) \
-    SYSCALL_ENTRY( 0x007d, NtCreateMailslotFile, 64 ) \
-    SYSCALL_ENTRY( 0x007e, NtCreateMutant, 32 ) \
-    SYSCALL_ENTRY( 0x007f, NtCreateNamedPipeFile, 112 ) \
-    SYSCALL_ENTRY( 0x0080, NtCreatePagingFile, 32 ) \
-    SYSCALL_ENTRY( 0x0081, NtCreatePort, 40 ) \
-    SYSCALL_ENTRY( 0x0082, NtCreateSectionEx, 72 ) \
-    SYSCALL_ENTRY( 0x0083, NtCreateSemaphore, 40 ) \
-    SYSCALL_ENTRY( 0x0084, NtCreateSymbolicLinkObject, 32 ) \
-    SYSCALL_ENTRY( 0x0085, NtCreateThreadEx, 88 ) \
-    SYSCALL_ENTRY( 0x0086, NtCreateTimer, 32 ) \
-    SYSCALL_ENTRY( 0x0087, NtCreateToken, 104 ) \
-    SYSCALL_ENTRY( 0x0088, NtCreateTransaction, 80 ) \
-    SYSCALL_ENTRY( 0x0089, NtCreateUserProcess, 88 ) \
-    SYSCALL_ENTRY( 0x008a, NtDebugActiveProcess, 16 ) \
-    SYSCALL_ENTRY( 0x008b, NtDebugContinue, 24 ) \
-    SYSCALL_ENTRY( 0x008c, NtDeleteAtom, 8 ) \
-    SYSCALL_ENTRY( 0x008d, NtDeleteFile, 8 ) \
-    SYSCALL_ENTRY( 0x008e, NtDeleteKey, 8 ) \
-    SYSCALL_ENTRY( 0x008f, NtDeleteValueKey, 16 ) \
-    SYSCALL_ENTRY( 0x0090, NtDisplayString, 8 ) \
-    SYSCALL_ENTRY( 0x0091, NtFilterToken, 48 ) \
-    SYSCALL_ENTRY( 0x0092, NtFlushBuffersFileEx, 40 ) \
-    SYSCALL_ENTRY( 0x0093, NtFlushInstructionCache, 24 ) \
-    SYSCALL_ENTRY( 0x0094, NtFlushKey, 8 ) \
-    SYSCALL_ENTRY( 0x0095, NtFlushProcessWriteBuffers, 0 ) \
-    SYSCALL_ENTRY( 0x0096, NtFlushVirtualMemory, 32 ) \
-    SYSCALL_ENTRY( 0x0097, NtGetContextThread, 16 ) \
-    SYSCALL_ENTRY( 0x0098, NtGetCurrentProcessorNumber, 0 ) \
-    SYSCALL_ENTRY( 0x0099, NtGetNextProcess, 40 ) \
-    SYSCALL_ENTRY( 0x009a, NtGetNextThread, 48 ) \
-    SYSCALL_ENTRY( 0x009b, NtGetNlsSectionPtr, 40 ) \
-    SYSCALL_ENTRY( 0x009c, NtGetWriteWatch, 56 ) \
-    SYSCALL_ENTRY( 0x009d, NtImpersonateAnonymousToken, 8 ) \
-    SYSCALL_ENTRY( 0x009e, NtInitializeNlsFiles, 24 ) \
-    SYSCALL_ENTRY( 0x009f, NtInitiatePowerAction, 32 ) \
-    SYSCALL_ENTRY( 0x00a0, NtListenPort, 16 ) \
-    SYSCALL_ENTRY( 0x00a1, NtLoadDriver, 8 ) \
-    SYSCALL_ENTRY( 0x00a2, NtLoadKey, 16 ) \
-    SYSCALL_ENTRY( 0x00a3, NtLoadKey2, 24 ) \
-    SYSCALL_ENTRY( 0x00a4, NtLoadKeyEx, 64 ) \
-    SYSCALL_ENTRY( 0x00a5, NtLockFile, 80 ) \
-    SYSCALL_ENTRY( 0x00a6, NtCreateDebugObject, 32 ) \
-    SYSCALL_ENTRY( 0x00a7, NtLockVirtualMemory, 32 ) \
-    SYSCALL_ENTRY( 0x00a8, NtMakePermanentObject, 8 ) \
-    SYSCALL_ENTRY( 0x00a9, NtMakeTemporaryObject, 8 ) \
-    SYSCALL_ENTRY( 0x00aa, NtMapViewOfSectionEx, 72 ) \
-    SYSCALL_ENTRY( 0x00ab, NtNotifyChangeDirectoryFile, 72 ) \
-    SYSCALL_ENTRY( 0x00ac, NtNotifyChangeKey, 80 ) \
-    SYSCALL_ENTRY( 0x00ad, NtNotifyChangeMultipleKeys, 96 ) \
-    SYSCALL_ENTRY( 0x00ae, NtOpenIoCompletion, 24 ) \
-    SYSCALL_ENTRY( 0x00af, NtOpenJobObject, 24 ) \
-    SYSCALL_ENTRY( 0x00b0, NtOpenKeyEx, 32 ) \
-    SYSCALL_ENTRY( 0x00b1, NtOpenKeyTransacted, 32 ) \
-    SYSCALL_ENTRY( 0x00b2, NtOpenKeyTransactedEx, 40 ) \
-    SYSCALL_ENTRY( 0x00b3, NtOpenKeyedEvent, 24 ) \
-    SYSCALL_ENTRY( 0x00b4, NtOpenMutant, 24 ) \
-    SYSCALL_ENTRY( 0x00b5, NtOpenProcessToken, 24 ) \
-    SYSCALL_ENTRY( 0x00b6, NtOpenSemaphore, 24 ) \
-    SYSCALL_ENTRY( 0x00b7, NtOpenSymbolicLinkObject, 24 ) \
-    SYSCALL_ENTRY( 0x00b8, NtOpenThread, 32 ) \
-    SYSCALL_ENTRY( 0x00b9, NtOpenTimer, 24 ) \
-    SYSCALL_ENTRY( 0x00ba, NtPrivilegeCheck, 24 ) \
-    SYSCALL_ENTRY( 0x00bb, NtPulseEvent, 16 ) \
-    SYSCALL_ENTRY( 0x00bc, NtQueryDirectoryObject, 56 ) \
-    SYSCALL_ENTRY( 0x00bd, NtQueryEaFile, 72 ) \
-    SYSCALL_ENTRY( 0x00be, NtQueryFullAttributesFile, 16 ) \
-    SYSCALL_ENTRY( 0x00bf, NtQueryInformationAtom, 40 ) \
-    SYSCALL_ENTRY( 0x00c0, NtQueryInformationJobObject, 40 ) \
-    SYSCALL_ENTRY( 0x00c1, NtQueryInstallUILanguage, 8 ) \
-    SYSCALL_ENTRY( 0x00c2, NtQueryIoCompletion, 40 ) \
-    SYSCALL_ENTRY( 0x00c3, NtQueryLicenseValue, 40 ) \
-    SYSCALL_ENTRY( 0x00c4, NtQueryMultipleValueKey, 48 ) \
-    SYSCALL_ENTRY( 0x00c5, NtQueryMutant, 40 ) \
-    SYSCALL_ENTRY( 0x00c6, NtQuerySecurityObject, 40 ) \
-    SYSCALL_ENTRY( 0x00c7, NtQuerySemaphore, 40 ) \
-    SYSCALL_ENTRY( 0x00c8, NtQuerySymbolicLinkObject, 24 ) \
-    SYSCALL_ENTRY( 0x00c9, NtQuerySystemEnvironmentValue, 32 ) \
-    SYSCALL_ENTRY( 0x00ca, NtQuerySystemEnvironmentValueEx, 40 ) \
-    SYSCALL_ENTRY( 0x00cb, NtQuerySystemInformationEx, 48 ) \
-    SYSCALL_ENTRY( 0x00cc, NtQueryTimerResolution, 24 ) \
-    SYSCALL_ENTRY( 0x00cd, NtQueueApcThreadEx, 48 ) \
-    SYSCALL_ENTRY( 0x00ce, NtQueueApcThreadEx2, 56 ) \
-    SYSCALL_ENTRY( 0x00cf, NtRaiseException, 24 ) \
-    SYSCALL_ENTRY( 0x00d0, NtRaiseHardError, 48 ) \
-    SYSCALL_ENTRY( 0x00d1, NtRegisterThreadTerminatePort, 8 ) \
-    SYSCALL_ENTRY( 0x00d2, NtReleaseKeyedEvent, 32 ) \
-    SYSCALL_ENTRY( 0x00d3, NtRemoveIoCompletionEx, 48 ) \
-    SYSCALL_ENTRY( 0x00d4, NtRemoveProcessDebug, 16 ) \
-    SYSCALL_ENTRY( 0x00d5, NtRenameKey, 16 ) \
-    SYSCALL_ENTRY( 0x00d6, NtReplaceKey, 24 ) \
-    SYSCALL_ENTRY( 0x00d7, NtResetEvent, 16 ) \
-    SYSCALL_ENTRY( 0x00d8, NtResetWriteWatch, 24 ) \
-    SYSCALL_ENTRY( 0x00d9, NtRestoreKey, 24 ) \
-    SYSCALL_ENTRY( 0x00da, NtResumeProcess, 8 ) \
-    SYSCALL_ENTRY( 0x00db, NtRollbackTransaction, 16 ) \
-    SYSCALL_ENTRY( 0x00dc, NtSaveKey, 16 ) \
-    SYSCALL_ENTRY( 0x00dd, NtSecureConnectPort, 72 ) \
-    SYSCALL_ENTRY( 0x00de, NtSetContextThread, 16 ) \
-    SYSCALL_ENTRY( 0x00df, NtSetDebugFilterState, 24 ) \
-    SYSCALL_ENTRY( 0x00e0, NtSetDefaultLocale, 16 ) \
-    SYSCALL_ENTRY( 0x00e1, NtSetDefaultUILanguage, 8 ) \
-    SYSCALL_ENTRY( 0x00e2, NtSetEaFile, 32 ) \
-    SYSCALL_ENTRY( 0x00e3, NtSetInformationDebugObject, 40 ) \
-    SYSCALL_ENTRY( 0x00e4, NtSetInformationJobObject, 32 ) \
-    SYSCALL_ENTRY( 0x00e5, NtSetInformationKey, 32 ) \
-    SYSCALL_ENTRY( 0x00e6, NtSetInformationToken, 32 ) \
-    SYSCALL_ENTRY( 0x00e7, NtSetInformationVirtualMemory, 48 ) \
-    SYSCALL_ENTRY( 0x00e8, NtSetIntervalProfile, 16 ) \
-    SYSCALL_ENTRY( 0x00e9, NtSetIoCompletion, 40 ) \
-    SYSCALL_ENTRY( 0x00ea, NtSetIoCompletionEx, 48 ) \
-    SYSCALL_ENTRY( 0x00eb, NtSetLdtEntries, 32 ) \
-    SYSCALL_ENTRY( 0x00ec, NtSetSecurityObject, 24 ) \
-    SYSCALL_ENTRY( 0x00ed, NtSetSystemInformation, 24 ) \
-    SYSCALL_ENTRY( 0x00ee, NtSetSystemTime, 16 ) \
-    SYSCALL_ENTRY( 0x00ef, NtSetThreadExecutionState, 16 ) \
-    SYSCALL_ENTRY( 0x00f0, NtSetTimerResolution, 24 ) \
-    SYSCALL_ENTRY( 0x00f1, NtSetVolumeInformationFile, 40 ) \
-    SYSCALL_ENTRY( 0x00f2, NtShutdownSystem, 8 ) \
-    SYSCALL_ENTRY( 0x00f3, NtSignalAndWaitForSingleObject, 32 ) \
-    SYSCALL_ENTRY( 0x00f4, NtSuspendProcess, 8 ) \
-    SYSCALL_ENTRY( 0x00f5, NtSuspendThread, 16 ) \
-    SYSCALL_ENTRY( 0x00f6, NtSystemDebugControl, 48 ) \
-    SYSCALL_ENTRY( 0x00f7, NtTerminateJobObject, 16 ) \
-    SYSCALL_ENTRY( 0x00f8, NtTestAlert, 0 ) \
-    SYSCALL_ENTRY( 0x00f9, NtTraceControl, 48 ) \
-    SYSCALL_ENTRY( 0x00fa, NtUnloadDriver, 8 ) \
-    SYSCALL_ENTRY( 0x00fb, NtUnloadKey, 8 ) \
-    SYSCALL_ENTRY( 0x00fc, NtUnlockFile, 40 ) \
-    SYSCALL_ENTRY( 0x00fd, NtUnlockVirtualMemory, 32 ) \
-    SYSCALL_ENTRY( 0x00fe, NtUnmapViewOfSectionEx, 24 ) \
-    SYSCALL_ENTRY( 0x00ff, NtWaitForAlertByThreadId, 16 ) \
-    SYSCALL_ENTRY( 0x0100, NtWaitForDebugEvent, 32 ) \
-    SYSCALL_ENTRY( 0x0101, NtWaitForKeyedEvent, 32 )
+    SYSCALL_ENTRY( 0x0063, NtAccessCheckByType, 0 ) \
+    SYSCALL_ENTRY( 0x0064, NtAccessCheckByTypeResultList, 0 ) \
+    SYSCALL_ENTRY( 0x0065, NtAccessCheckByTypeResultListAndAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0066, NtAccessCheckByTypeResultListAndAuditAlarmByHandle, 0 ) \
+    SYSCALL_ENTRY( 0x0067, NtAcquireCrossVmMutant, 0 ) \
+    SYSCALL_ENTRY( 0x0068, NtAcquireProcessActivityReference, 0 ) \
+    SYSCALL_ENTRY( 0x0069, NtAddAtomEx, 0 ) \
+    SYSCALL_ENTRY( 0x006a, NtAddBootEntry, 0 ) \
+    SYSCALL_ENTRY( 0x006b, NtAddDriverEntry, 0 ) \
+    SYSCALL_ENTRY( 0x006c, NtAdjustGroupsToken, 48 ) \
+    SYSCALL_ENTRY( 0x006d, NtAdjustTokenClaimsAndDeviceGroups, 0 ) \
+    SYSCALL_ENTRY( 0x006e, NtAlertMultipleThreadByThreadId, 32 ) \
+    SYSCALL_ENTRY( 0x006f, NtAlertResumeThread, 16 ) \
+    SYSCALL_ENTRY( 0x0070, NtAlertThread, 8 ) \
+    SYSCALL_ENTRY( 0x0071, NtAlertThreadByThreadId, 8 ) \
+    SYSCALL_ENTRY( 0x0072, NtAlertThreadByThreadIdEx, 0 ) \
+    SYSCALL_ENTRY( 0x0073, NtAllocateLocallyUniqueId, 8 ) \
+    SYSCALL_ENTRY( 0x0074, NtAllocateReserveObject, 24 ) \
+    SYSCALL_ENTRY( 0x0075, NtAllocateUserPhysicalPages, 0 ) \
+    SYSCALL_ENTRY( 0x0076, NtAllocateUserPhysicalPagesEx, 0 ) \
+    SYSCALL_ENTRY( 0x0077, NtAllocateUuids, 32 ) \
+    SYSCALL_ENTRY( 0x0078, NtAllocateVirtualMemoryEx, 56 ) \
+    SYSCALL_ENTRY( 0x0079, NtAlpcAcceptConnectPort, 0 ) \
+    SYSCALL_ENTRY( 0x007a, NtAlpcCancelMessage, 0 ) \
+    SYSCALL_ENTRY( 0x007b, NtAlpcConnectPort, 0 ) \
+    SYSCALL_ENTRY( 0x007c, NtAlpcConnectPortEx, 0 ) \
+    SYSCALL_ENTRY( 0x007d, NtAlpcCreatePort, 0 ) \
+    SYSCALL_ENTRY( 0x007e, NtAlpcCreatePortSection, 0 ) \
+    SYSCALL_ENTRY( 0x007f, NtAlpcCreateResourceReserve, 0 ) \
+    SYSCALL_ENTRY( 0x0080, NtAlpcCreateSectionView, 0 ) \
+    SYSCALL_ENTRY( 0x0081, NtAlpcCreateSecurityContext, 0 ) \
+    SYSCALL_ENTRY( 0x0082, NtAlpcDeletePortSection, 0 ) \
+    SYSCALL_ENTRY( 0x0083, NtAlpcDeleteResourceReserve, 0 ) \
+    SYSCALL_ENTRY( 0x0084, NtAlpcDeleteSectionView, 0 ) \
+    SYSCALL_ENTRY( 0x0085, NtAlpcDeleteSecurityContext, 0 ) \
+    SYSCALL_ENTRY( 0x0086, NtAlpcDisconnectPort, 0 ) \
+    SYSCALL_ENTRY( 0x0087, NtAlpcImpersonateClientContainerOfPort, 0 ) \
+    SYSCALL_ENTRY( 0x0088, NtAlpcImpersonateClientOfPort, 0 ) \
+    SYSCALL_ENTRY( 0x0089, NtAlpcOpenSenderProcess, 0 ) \
+    SYSCALL_ENTRY( 0x008a, NtAlpcOpenSenderThread, 0 ) \
+    SYSCALL_ENTRY( 0x008b, NtAlpcQueryInformation, 0 ) \
+    SYSCALL_ENTRY( 0x008c, NtAlpcQueryInformationMessage, 0 ) \
+    SYSCALL_ENTRY( 0x008d, NtAlpcRevokeSecurityContext, 0 ) \
+    SYSCALL_ENTRY( 0x008e, NtAlpcSendWaitReceivePort, 0 ) \
+    SYSCALL_ENTRY( 0x008f, NtAlpcSetInformation, 0 ) \
+    SYSCALL_ENTRY( 0x0090, NtAreMappedFilesTheSame, 16 ) \
+    SYSCALL_ENTRY( 0x0091, NtAssignProcessToJobObject, 16 ) \
+    SYSCALL_ENTRY( 0x0092, NtAssociateWaitCompletionPacket, 0 ) \
+    SYSCALL_ENTRY( 0x0093, NtCallEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x0094, NtCancelIoFileEx, 24 ) \
+    SYSCALL_ENTRY( 0x0095, NtCancelSynchronousIoFile, 24 ) \
+    SYSCALL_ENTRY( 0x0096, NtCancelTimer2, 0 ) \
+    SYSCALL_ENTRY( 0x0097, NtCancelWaitCompletionPacket, 0 ) \
+    SYSCALL_ENTRY( 0x0098, NtChangeProcessState, 0 ) \
+    SYSCALL_ENTRY( 0x0099, NtChangeThreadState, 0 ) \
+    SYSCALL_ENTRY( 0x009a, NtCommitComplete, 0 ) \
+    SYSCALL_ENTRY( 0x009b, NtCommitEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x009c, NtCommitRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x009d, NtCommitTransaction, 16 ) \
+    SYSCALL_ENTRY( 0x009e, NtCompactKeys, 0 ) \
+    SYSCALL_ENTRY( 0x009f, NtCompareObjects, 16 ) \
+    SYSCALL_ENTRY( 0x00a0, NtCompareSigningLevels, 0 ) \
+    SYSCALL_ENTRY( 0x00a1, NtCompareTokens, 24 ) \
+    SYSCALL_ENTRY( 0x00a2, NtCompleteConnectPort, 8 ) \
+    SYSCALL_ENTRY( 0x00a3, NtCompressKey, 0 ) \
+    SYSCALL_ENTRY( 0x00a4, NtConnectPort, 64 ) \
+    SYSCALL_ENTRY( 0x00a5, NtContinueEx, 16 ) \
+    SYSCALL_ENTRY( 0x00a6, NtConvertBetweenAuxiliaryCounterAndPerformanceCounter, 32 ) \
+    SYSCALL_ENTRY( 0x00a7, NtCopyFileChunk, 0 ) \
+    SYSCALL_ENTRY( 0x00a8, NtCreateCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x00a9, NtCreateCrossVmEvent, 0 ) \
+    SYSCALL_ENTRY( 0x00aa, NtCreateCrossVmMutant, 0 ) \
+    SYSCALL_ENTRY( 0x00ab, NtCreateDebugObject, 32 ) \
+    SYSCALL_ENTRY( 0x00ac, NtCreateDirectoryObject, 24 ) \
+    SYSCALL_ENTRY( 0x00ad, NtCreateDirectoryObjectEx, 0 ) \
+    SYSCALL_ENTRY( 0x00ae, NtCreateEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x00af, NtCreateEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x00b0, NtCreateEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x00b1, NtCreateIRTimer, 0 ) \
+    SYSCALL_ENTRY( 0x00b2, NtCreateIoCompletion, 32 ) \
+    SYSCALL_ENTRY( 0x00b3, NtCreateIoRing, 0 ) \
+    SYSCALL_ENTRY( 0x00b4, NtCreateJobObject, 24 ) \
+    SYSCALL_ENTRY( 0x00b5, NtCreateJobSet, 0 ) \
+    SYSCALL_ENTRY( 0x00b6, NtCreateKeyTransacted, 64 ) \
+    SYSCALL_ENTRY( 0x00b7, NtCreateKeyedEvent, 32 ) \
+    SYSCALL_ENTRY( 0x00b8, NtCreateLowBoxToken, 72 ) \
+    SYSCALL_ENTRY( 0x00b9, NtCreateMailslotFile, 64 ) \
+    SYSCALL_ENTRY( 0x00ba, NtCreateMutant, 32 ) \
+    SYSCALL_ENTRY( 0x00bb, NtCreateNamedPipeFile, 112 ) \
+    SYSCALL_ENTRY( 0x00bc, NtCreatePagingFile, 32 ) \
+    SYSCALL_ENTRY( 0x00bd, NtCreatePartition, 0 ) \
+    SYSCALL_ENTRY( 0x00be, NtCreatePort, 40 ) \
+    SYSCALL_ENTRY( 0x00bf, NtCreatePrivateNamespace, 0 ) \
+    SYSCALL_ENTRY( 0x00c0, NtCreateProcess, 0 ) \
+    SYSCALL_ENTRY( 0x00c1, NtCreateProcessStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x00c2, NtCreateProfile, 0 ) \
+    SYSCALL_ENTRY( 0x00c3, NtCreateProfileEx, 0 ) \
+    SYSCALL_ENTRY( 0x00c4, NtCreateRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x00c5, NtCreateResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x00c6, NtCreateSectionEx, 72 ) \
+    SYSCALL_ENTRY( 0x00c7, NtCreateSemaphore, 40 ) \
+    SYSCALL_ENTRY( 0x00c8, NtCreateSymbolicLinkObject, 32 ) \
+    SYSCALL_ENTRY( 0x00c9, NtCreateThreadEx, 88 ) \
+    SYSCALL_ENTRY( 0x00ca, NtCreateThreadStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x00cb, NtCreateTimer, 32 ) \
+    SYSCALL_ENTRY( 0x00cc, NtCreateTimer2, 0 ) \
+    SYSCALL_ENTRY( 0x00cd, NtCreateToken, 104 ) \
+    SYSCALL_ENTRY( 0x00ce, NtCreateTokenEx, 0 ) \
+    SYSCALL_ENTRY( 0x00cf, NtCreateTransaction, 80 ) \
+    SYSCALL_ENTRY( 0x00d0, NtCreateTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x00d1, NtCreateUserProcess, 88 ) \
+    SYSCALL_ENTRY( 0x00d2, NtCreateWaitCompletionPacket, 0 ) \
+    SYSCALL_ENTRY( 0x00d3, NtCreateWaitablePort, 0 ) \
+    SYSCALL_ENTRY( 0x00d4, NtCreateWnfStateName, 0 ) \
+    SYSCALL_ENTRY( 0x00d5, NtCreateWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x00d6, NtDebugActiveProcess, 16 ) \
+    SYSCALL_ENTRY( 0x00d7, NtDebugContinue, 24 ) \
+    SYSCALL_ENTRY( 0x00d8, NtDeleteAtom, 8 ) \
+    SYSCALL_ENTRY( 0x00d9, NtDeleteBootEntry, 0 ) \
+    SYSCALL_ENTRY( 0x00da, NtDeleteDriverEntry, 0 ) \
+    SYSCALL_ENTRY( 0x00db, NtDeleteFile, 8 ) \
+    SYSCALL_ENTRY( 0x00dc, NtDeleteKey, 8 ) \
+    SYSCALL_ENTRY( 0x00dd, NtDeleteObjectAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x00de, NtDeletePrivateNamespace, 0 ) \
+    SYSCALL_ENTRY( 0x00df, NtDeleteValueKey, 16 ) \
+    SYSCALL_ENTRY( 0x00e0, NtDeleteWnfStateData, 0 ) \
+    SYSCALL_ENTRY( 0x00e1, NtDeleteWnfStateName, 0 ) \
+    SYSCALL_ENTRY( 0x00e2, NtDirectGraphicsCall, 0 ) \
+    SYSCALL_ENTRY( 0x00e3, NtDisableLastKnownGood, 0 ) \
+    SYSCALL_ENTRY( 0x00e4, NtDisplayString, 8 ) \
+    SYSCALL_ENTRY( 0x00e5, NtDrawText, 0 ) \
+    SYSCALL_ENTRY( 0x00e6, NtEnableLastKnownGood, 0 ) \
+    SYSCALL_ENTRY( 0x00e7, NtEnumerateBootEntries, 0 ) \
+    SYSCALL_ENTRY( 0x00e8, NtEnumerateDriverEntries, 0 ) \
+    SYSCALL_ENTRY( 0x00e9, NtEnumerateSystemEnvironmentValuesEx, 0 ) \
+    SYSCALL_ENTRY( 0x00ea, NtEnumerateTransactionObject, 0 ) \
+    SYSCALL_ENTRY( 0x00eb, NtExtendSection, 0 ) \
+    SYSCALL_ENTRY( 0x00ec, NtFilterBootOption, 0 ) \
+    SYSCALL_ENTRY( 0x00ed, NtFilterToken, 48 ) \
+    SYSCALL_ENTRY( 0x00ee, NtFilterTokenEx, 0 ) \
+    SYSCALL_ENTRY( 0x00ef, NtFlushBuffersFileEx, 40 ) \
+    SYSCALL_ENTRY( 0x00f0, NtFlushInstallUILanguage, 0 ) \
+    SYSCALL_ENTRY( 0x00f1, NtFlushInstructionCache, 24 ) \
+    SYSCALL_ENTRY( 0x00f2, NtFlushKey, 8 ) \
+    SYSCALL_ENTRY( 0x00f3, NtFlushProcessWriteBuffers, 0 ) \
+    SYSCALL_ENTRY( 0x00f4, NtFlushVirtualMemory, 32 ) \
+    SYSCALL_ENTRY( 0x00f5, NtFlushWriteBuffer, 0 ) \
+    SYSCALL_ENTRY( 0x00f6, NtFreeUserPhysicalPages, 0 ) \
+    SYSCALL_ENTRY( 0x00f7, NtFreezeRegistry, 0 ) \
+    SYSCALL_ENTRY( 0x00f8, NtFreezeTransactions, 0 ) \
+    SYSCALL_ENTRY( 0x00f9, NtGetCachedSigningLevel, 0 ) \
+    SYSCALL_ENTRY( 0x00fa, NtGetCompleteWnfStateSubscription, 0 ) \
+    SYSCALL_ENTRY( 0x00fb, NtGetContextThread, 16 ) \
+    SYSCALL_ENTRY( 0x00fc, NtGetCurrentProcessorNumber, 0 ) \
+    SYSCALL_ENTRY( 0x00fd, NtGetCurrentProcessorNumberEx, 0 ) \
+    SYSCALL_ENTRY( 0x00fe, NtGetDevicePowerState, 0 ) \
+    SYSCALL_ENTRY( 0x00ff, NtGetMUIRegistryInfo, 0 ) \
+    SYSCALL_ENTRY( 0x0100, NtGetNextProcess, 40 ) \
+    SYSCALL_ENTRY( 0x0101, NtGetNextThread, 48 ) \
+    SYSCALL_ENTRY( 0x0102, NtGetNlsSectionPtr, 40 ) \
+    SYSCALL_ENTRY( 0x0103, NtGetNotificationResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x0104, NtGetWriteWatch, 56 ) \
+    SYSCALL_ENTRY( 0x0105, NtImpersonateAnonymousToken, 8 ) \
+    SYSCALL_ENTRY( 0x0106, NtImpersonateThread, 0 ) \
+    SYSCALL_ENTRY( 0x0107, NtInitializeEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x0108, NtInitializeNlsFiles, 24 ) \
+    SYSCALL_ENTRY( 0x0109, NtInitializeRegistry, 0 ) \
+    SYSCALL_ENTRY( 0x010a, NtInitiatePowerAction, 32 ) \
+    SYSCALL_ENTRY( 0x010b, NtIsSystemResumeAutomatic, 0 ) \
+    SYSCALL_ENTRY( 0x010c, NtIsUILanguageComitted, 0 ) \
+    SYSCALL_ENTRY( 0x010d, NtListenPort, 16 ) \
+    SYSCALL_ENTRY( 0x010e, NtLoadDriver, 8 ) \
+    SYSCALL_ENTRY( 0x010f, NtLoadEnclaveData, 0 ) \
+    SYSCALL_ENTRY( 0x0110, NtLoadKey, 16 ) \
+    SYSCALL_ENTRY( 0x0111, NtLoadKey2, 24 ) \
+    SYSCALL_ENTRY( 0x0112, NtLoadKey3, 0 ) \
+    SYSCALL_ENTRY( 0x0113, NtLoadKeyEx, 64 ) \
+    SYSCALL_ENTRY( 0x0114, NtLockFile, 80 ) \
+    SYSCALL_ENTRY( 0x0115, NtLockProductActivationKeys, 0 ) \
+    SYSCALL_ENTRY( 0x0116, NtLockRegistryKey, 0 ) \
+    SYSCALL_ENTRY( 0x0117, NtLockVirtualMemory, 32 ) \
+    SYSCALL_ENTRY( 0x0118, NtMakePermanentObject, 8 ) \
+    SYSCALL_ENTRY( 0x0119, NtMakeTemporaryObject, 8 ) \
+    SYSCALL_ENTRY( 0x011a, NtManageHotPatch, 0 ) \
+    SYSCALL_ENTRY( 0x011b, NtManagePartition, 0 ) \
+    SYSCALL_ENTRY( 0x011c, NtManageWobTicket, 0 ) \
+    SYSCALL_ENTRY( 0x011d, NtMapCMFModule, 0 ) \
+    SYSCALL_ENTRY( 0x011e, NtMapUserPhysicalPages, 0 ) \
+    SYSCALL_ENTRY( 0x011f, NtMapViewOfSectionEx, 72 ) \
+    SYSCALL_ENTRY( 0x0120, NtModifyBootEntry, 0 ) \
+    SYSCALL_ENTRY( 0x0121, NtModifyDriverEntry, 0 ) \
+    SYSCALL_ENTRY( 0x0122, NtNotifyChangeDirectoryFile, 72 ) \
+    SYSCALL_ENTRY( 0x0123, NtNotifyChangeDirectoryFileEx, 0 ) \
+    SYSCALL_ENTRY( 0x0124, NtNotifyChangeKey, 80 ) \
+    SYSCALL_ENTRY( 0x0125, NtNotifyChangeMultipleKeys, 96 ) \
+    SYSCALL_ENTRY( 0x0126, NtNotifyChangeSession, 0 ) \
+    SYSCALL_ENTRY( 0x0127, NtOpenCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x0128, NtOpenEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0129, NtOpenEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x012a, NtOpenIoCompletion, 24 ) \
+    SYSCALL_ENTRY( 0x012b, NtOpenJobObject, 24 ) \
+    SYSCALL_ENTRY( 0x012c, NtOpenKeyEx, 32 ) \
+    SYSCALL_ENTRY( 0x012d, NtOpenKeyTransacted, 32 ) \
+    SYSCALL_ENTRY( 0x012e, NtOpenKeyTransactedEx, 40 ) \
+    SYSCALL_ENTRY( 0x012f, NtOpenKeyedEvent, 24 ) \
+    SYSCALL_ENTRY( 0x0130, NtOpenMutant, 24 ) \
+    SYSCALL_ENTRY( 0x0131, NtOpenObjectAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0132, NtOpenPartition, 0 ) \
+    SYSCALL_ENTRY( 0x0133, NtOpenPrivateNamespace, 0 ) \
+    SYSCALL_ENTRY( 0x0134, NtOpenProcessToken, 24 ) \
+    SYSCALL_ENTRY( 0x0135, NtOpenRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x0136, NtOpenResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x0137, NtOpenSemaphore, 24 ) \
+    SYSCALL_ENTRY( 0x0138, NtOpenSession, 0 ) \
+    SYSCALL_ENTRY( 0x0139, NtOpenSymbolicLinkObject, 24 ) \
+    SYSCALL_ENTRY( 0x013a, NtOpenThread, 32 ) \
+    SYSCALL_ENTRY( 0x013b, NtOpenTimer, 24 ) \
+    SYSCALL_ENTRY( 0x013c, NtOpenTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x013d, NtOpenTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x013e, NtPlugPlayControl, 0 ) \
+    SYSCALL_ENTRY( 0x013f, NtPrePrepareComplete, 0 ) \
+    SYSCALL_ENTRY( 0x0140, NtPrePrepareEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0141, NtPrepareComplete, 0 ) \
+    SYSCALL_ENTRY( 0x0142, NtPrepareEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0143, NtPrivilegeCheck, 24 ) \
+    SYSCALL_ENTRY( 0x0144, NtPrivilegeObjectAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0145, NtPrivilegedServiceAuditAlarm, 0 ) \
+    SYSCALL_ENTRY( 0x0146, NtPropagationComplete, 0 ) \
+    SYSCALL_ENTRY( 0x0147, NtPropagationFailed, 0 ) \
+    SYSCALL_ENTRY( 0x0148, NtPssCaptureVaSpaceBulk, 0 ) \
+    SYSCALL_ENTRY( 0x0149, NtPulseEvent, 16 ) \
+    SYSCALL_ENTRY( 0x014a, NtQueryAuxiliaryCounterFrequency, 0 ) \
+    SYSCALL_ENTRY( 0x014b, NtQueryBootEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x014c, NtQueryBootOptions, 0 ) \
+    SYSCALL_ENTRY( 0x014d, NtQueryDebugFilterState, 0 ) \
+    SYSCALL_ENTRY( 0x014e, NtQueryDirectoryFileEx, 0 ) \
+    SYSCALL_ENTRY( 0x014f, NtQueryDirectoryObject, 56 ) \
+    SYSCALL_ENTRY( 0x0150, NtQueryDriverEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x0151, NtQueryEaFile, 72 ) \
+    SYSCALL_ENTRY( 0x0152, NtQueryFullAttributesFile, 16 ) \
+    SYSCALL_ENTRY( 0x0153, NtQueryInformationAtom, 40 ) \
+    SYSCALL_ENTRY( 0x0154, NtQueryInformationByName, 0 ) \
+    SYSCALL_ENTRY( 0x0155, NtQueryInformationCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x0156, NtQueryInformationEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0157, NtQueryInformationJobObject, 40 ) \
+    SYSCALL_ENTRY( 0x0158, NtQueryInformationPort, 0 ) \
+    SYSCALL_ENTRY( 0x0159, NtQueryInformationResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x015a, NtQueryInformationTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x015b, NtQueryInformationTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x015c, NtQueryInformationWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x015d, NtQueryInstallUILanguage, 8 ) \
+    SYSCALL_ENTRY( 0x015e, NtQueryIntervalProfile, 0 ) \
+    SYSCALL_ENTRY( 0x015f, NtQueryIoCompletion, 40 ) \
+    SYSCALL_ENTRY( 0x0160, NtQueryIoRingCapabilities, 0 ) \
+    SYSCALL_ENTRY( 0x0161, NtQueryLicenseValue, 40 ) \
+    SYSCALL_ENTRY( 0x0162, NtQueryMultipleValueKey, 48 ) \
+    SYSCALL_ENTRY( 0x0163, NtQueryMutant, 40 ) \
+    SYSCALL_ENTRY( 0x0164, NtQueryOpenSubKeys, 0 ) \
+    SYSCALL_ENTRY( 0x0165, NtQueryOpenSubKeysEx, 0 ) \
+    SYSCALL_ENTRY( 0x0166, NtQueryPortInformationProcess, 0 ) \
+    SYSCALL_ENTRY( 0x0167, NtQueryQuotaInformationFile, 0 ) \
+    SYSCALL_ENTRY( 0x0168, NtQuerySecurityAttributesToken, 0 ) \
+    SYSCALL_ENTRY( 0x0169, NtQuerySecurityObject, 40 ) \
+    SYSCALL_ENTRY( 0x016a, NtQuerySecurityPolicy, 0 ) \
+    SYSCALL_ENTRY( 0x016b, NtQuerySemaphore, 40 ) \
+    SYSCALL_ENTRY( 0x016c, NtQuerySymbolicLinkObject, 24 ) \
+    SYSCALL_ENTRY( 0x016d, NtQuerySystemEnvironmentValue, 32 ) \
+    SYSCALL_ENTRY( 0x016e, NtQuerySystemEnvironmentValueEx, 40 ) \
+    SYSCALL_ENTRY( 0x016f, NtQuerySystemInformationEx, 48 ) \
+    SYSCALL_ENTRY( 0x0170, NtQueryTimerResolution, 24 ) \
+    SYSCALL_ENTRY( 0x0171, NtQueryWnfStateData, 0 ) \
+    SYSCALL_ENTRY( 0x0172, NtQueryWnfStateNameInformation, 0 ) \
+    SYSCALL_ENTRY( 0x0173, NtQueueApcThreadEx, 48 ) \
+    SYSCALL_ENTRY( 0x0174, NtQueueApcThreadEx2, 56 ) \
+    SYSCALL_ENTRY( 0x0175, NtRaiseException, 24 ) \
+    SYSCALL_ENTRY( 0x0176, NtRaiseHardError, 48 ) \
+    SYSCALL_ENTRY( 0x0177, NtReadOnlyEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x0178, NtReadVirtualMemoryEx, 0 ) \
+    SYSCALL_ENTRY( 0x0179, NtRecoverEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x017a, NtRecoverResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x017b, NtRecoverTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x017c, NtRegisterProtocolAddressInformation, 0 ) \
+    SYSCALL_ENTRY( 0x017d, NtRegisterThreadTerminatePort, 8 ) \
+    SYSCALL_ENTRY( 0x017e, NtReleaseKeyedEvent, 32 ) \
+    SYSCALL_ENTRY( 0x017f, NtReleaseWorkerFactoryWorker, 0 ) \
+    SYSCALL_ENTRY( 0x0180, NtRemoveIoCompletionEx, 48 ) \
+    SYSCALL_ENTRY( 0x0181, NtRemoveProcessDebug, 16 ) \
+    SYSCALL_ENTRY( 0x0182, NtRenameKey, 16 ) \
+    SYSCALL_ENTRY( 0x0183, NtRenameTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x0184, NtReplaceKey, 24 ) \
+    SYSCALL_ENTRY( 0x0185, NtReplacePartitionUnit, 0 ) \
+    SYSCALL_ENTRY( 0x0186, NtReplyWaitReplyPort, 0 ) \
+    SYSCALL_ENTRY( 0x0187, NtRequestPort, 0 ) \
+    SYSCALL_ENTRY( 0x0188, NtResetEvent, 16 ) \
+    SYSCALL_ENTRY( 0x0189, NtResetWriteWatch, 24 ) \
+    SYSCALL_ENTRY( 0x018a, NtRestoreKey, 24 ) \
+    SYSCALL_ENTRY( 0x018b, NtResumeProcess, 8 ) \
+    SYSCALL_ENTRY( 0x018c, NtRevertContainerImpersonation, 0 ) \
+    SYSCALL_ENTRY( 0x018d, NtRollbackComplete, 0 ) \
+    SYSCALL_ENTRY( 0x018e, NtRollbackEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x018f, NtRollbackRegistryTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x0190, NtRollbackTransaction, 16 ) \
+    SYSCALL_ENTRY( 0x0191, NtRollforwardTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x0192, NtSaveKey, 16 ) \
+    SYSCALL_ENTRY( 0x0193, NtSaveKeyEx, 0 ) \
+    SYSCALL_ENTRY( 0x0194, NtSaveMergedKeys, 0 ) \
+    SYSCALL_ENTRY( 0x0195, NtSecureConnectPort, 72 ) \
+    SYSCALL_ENTRY( 0x0196, NtSerializeBoot, 0 ) \
+    SYSCALL_ENTRY( 0x0197, NtSetBootEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x0198, NtSetBootOptions, 0 ) \
+    SYSCALL_ENTRY( 0x0199, NtSetCachedSigningLevel, 0 ) \
+    SYSCALL_ENTRY( 0x019a, NtSetCachedSigningLevel2, 0 ) \
+    SYSCALL_ENTRY( 0x019b, NtSetContextThread, 16 ) \
+    SYSCALL_ENTRY( 0x019c, NtSetDebugFilterState, 24 ) \
+    SYSCALL_ENTRY( 0x019d, NtSetDefaultHardErrorPort, 0 ) \
+    SYSCALL_ENTRY( 0x019e, NtSetDefaultLocale, 16 ) \
+    SYSCALL_ENTRY( 0x019f, NtSetDefaultUILanguage, 8 ) \
+    SYSCALL_ENTRY( 0x01a0, NtSetDriverEntryOrder, 0 ) \
+    SYSCALL_ENTRY( 0x01a1, NtSetEaFile, 32 ) \
+    SYSCALL_ENTRY( 0x01a2, NtSetEventEx, 0 ) \
+    SYSCALL_ENTRY( 0x01a3, NtSetHighEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01a4, NtSetHighWaitLowEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01a5, NtSetIRTimer, 0 ) \
+    SYSCALL_ENTRY( 0x01a6, NtSetInformationCpuPartition, 0 ) \
+    SYSCALL_ENTRY( 0x01a7, NtSetInformationDebugObject, 40 ) \
+    SYSCALL_ENTRY( 0x01a8, NtSetInformationEnlistment, 0 ) \
+    SYSCALL_ENTRY( 0x01a9, NtSetInformationIoRing, 0 ) \
+    SYSCALL_ENTRY( 0x01aa, NtSetInformationJobObject, 32 ) \
+    SYSCALL_ENTRY( 0x01ab, NtSetInformationKey, 32 ) \
+    SYSCALL_ENTRY( 0x01ac, NtSetInformationResourceManager, 0 ) \
+    SYSCALL_ENTRY( 0x01ad, NtSetInformationSymbolicLink, 0 ) \
+    SYSCALL_ENTRY( 0x01ae, NtSetInformationToken, 32 ) \
+    SYSCALL_ENTRY( 0x01af, NtSetInformationTransaction, 0 ) \
+    SYSCALL_ENTRY( 0x01b0, NtSetInformationTransactionManager, 0 ) \
+    SYSCALL_ENTRY( 0x01b1, NtSetInformationVirtualMemory, 48 ) \
+    SYSCALL_ENTRY( 0x01b2, NtSetInformationWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x01b3, NtSetIntervalProfile, 16 ) \
+    SYSCALL_ENTRY( 0x01b4, NtSetIoCompletion, 40 ) \
+    SYSCALL_ENTRY( 0x01b5, NtSetIoCompletionEx, 48 ) \
+    SYSCALL_ENTRY( 0x01b6, NtSetLdtEntries, 32 ) \
+    SYSCALL_ENTRY( 0x01b7, NtSetLowEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01b8, NtSetLowWaitHighEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01b9, NtSetQuotaInformationFile, 0 ) \
+    SYSCALL_ENTRY( 0x01ba, NtSetSecurityObject, 24 ) \
+    SYSCALL_ENTRY( 0x01bb, NtSetSystemEnvironmentValue, 0 ) \
+    SYSCALL_ENTRY( 0x01bc, NtSetSystemEnvironmentValueEx, 0 ) \
+    SYSCALL_ENTRY( 0x01bd, NtSetSystemInformation, 24 ) \
+    SYSCALL_ENTRY( 0x01be, NtSetSystemPowerState, 0 ) \
+    SYSCALL_ENTRY( 0x01bf, NtSetSystemTime, 16 ) \
+    SYSCALL_ENTRY( 0x01c0, NtSetThreadExecutionState, 16 ) \
+    SYSCALL_ENTRY( 0x01c1, NtSetTimer2, 0 ) \
+    SYSCALL_ENTRY( 0x01c2, NtSetTimerEx, 0 ) \
+    SYSCALL_ENTRY( 0x01c3, NtSetTimerResolution, 24 ) \
+    SYSCALL_ENTRY( 0x01c4, NtSetUuidSeed, 0 ) \
+    SYSCALL_ENTRY( 0x01c5, NtSetVolumeInformationFile, 40 ) \
+    SYSCALL_ENTRY( 0x01c6, NtSetWnfProcessNotificationEvent, 0 ) \
+    SYSCALL_ENTRY( 0x01c7, NtShutdownSystem, 8 ) \
+    SYSCALL_ENTRY( 0x01c8, NtShutdownWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x01c9, NtSignalAndWaitForSingleObject, 32 ) \
+    SYSCALL_ENTRY( 0x01ca, NtSinglePhaseReject, 0 ) \
+    SYSCALL_ENTRY( 0x01cb, NtStartProfile, 0 ) \
+    SYSCALL_ENTRY( 0x01cc, NtStopProfile, 0 ) \
+    SYSCALL_ENTRY( 0x01cd, NtSubmitIoRing, 0 ) \
+    SYSCALL_ENTRY( 0x01ce, NtSubscribeWnfStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x01cf, NtSuspendProcess, 8 ) \
+    SYSCALL_ENTRY( 0x01d0, NtSuspendThread, 16 ) \
+    SYSCALL_ENTRY( 0x01d1, NtSystemDebugControl, 48 ) \
+    SYSCALL_ENTRY( 0x01d2, NtTerminateEnclave, 0 ) \
+    SYSCALL_ENTRY( 0x01d3, NtTerminateJobObject, 16 ) \
+    SYSCALL_ENTRY( 0x01d4, NtTestAlert, 0 ) \
+    SYSCALL_ENTRY( 0x01d5, NtThawRegistry, 0 ) \
+    SYSCALL_ENTRY( 0x01d6, NtThawTransactions, 0 ) \
+    SYSCALL_ENTRY( 0x01d7, NtTraceControl, 48 ) \
+    SYSCALL_ENTRY( 0x01d8, NtTranslateFilePath, 0 ) \
+    SYSCALL_ENTRY( 0x01d9, NtUmsThreadYield, 0 ) \
+    SYSCALL_ENTRY( 0x01da, NtUnloadDriver, 8 ) \
+    SYSCALL_ENTRY( 0x01db, NtUnloadKey, 8 ) \
+    SYSCALL_ENTRY( 0x01dc, NtUnloadKey2, 0 ) \
+    SYSCALL_ENTRY( 0x01dd, NtUnloadKeyEx, 0 ) \
+    SYSCALL_ENTRY( 0x01de, NtUnlockFile, 40 ) \
+    SYSCALL_ENTRY( 0x01df, NtUnlockVirtualMemory, 32 ) \
+    SYSCALL_ENTRY( 0x01e0, NtUnmapViewOfSectionEx, 24 ) \
+    SYSCALL_ENTRY( 0x01e1, NtUnsubscribeWnfStateChange, 0 ) \
+    SYSCALL_ENTRY( 0x01e2, NtUpdateWnfStateData, 0 ) \
+    SYSCALL_ENTRY( 0x01e3, NtVdmControl, 0 ) \
+    SYSCALL_ENTRY( 0x01e4, NtWaitForAlertByThreadId, 16 ) \
+    SYSCALL_ENTRY( 0x01e5, NtWaitForDebugEvent, 32 ) \
+    SYSCALL_ENTRY( 0x01e6, NtWaitForKeyedEvent, 32 ) \
+    SYSCALL_ENTRY( 0x01e7, NtWaitForWorkViaWorkerFactory, 0 ) \
+    SYSCALL_ENTRY( 0x01e8, NtWaitHighEventPair, 0 ) \
+    SYSCALL_ENTRY( 0x01e9, NtWaitLowEventPair, 0 )
 #else
 #define ALL_SYSCALLS ALL_SYSCALLS32
 #endif
 #define ALL_SYSCALL_STUBS \
+    SYSCALL_STUB( NtAccessCheckByType ) \
+    SYSCALL_STUB( NtAccessCheckByTypeResultList ) \
+    SYSCALL_STUB( NtAccessCheckByTypeResultListAndAuditAlarm ) \
+    SYSCALL_STUB( NtAccessCheckByTypeResultListAndAuditAlarmByHandle ) \
+    SYSCALL_STUB( NtAcquireCrossVmMutant ) \
+    SYSCALL_STUB( NtAcquireProcessActivityReference ) \
+    SYSCALL_STUB( NtAddAtomEx ) \
+    SYSCALL_STUB( NtAddBootEntry ) \
+    SYSCALL_STUB( NtAddDriverEntry ) \
+    SYSCALL_STUB( NtAdjustTokenClaimsAndDeviceGroups ) \
+    SYSCALL_STUB( NtAlertThreadByThreadIdEx ) \
+    SYSCALL_STUB( NtAllocateUserPhysicalPages ) \
+    SYSCALL_STUB( NtAllocateUserPhysicalPagesEx ) \
+    SYSCALL_STUB( NtAlpcAcceptConnectPort ) \
+    SYSCALL_STUB( NtAlpcCancelMessage ) \
+    SYSCALL_STUB( NtAlpcConnectPort ) \
+    SYSCALL_STUB( NtAlpcConnectPortEx ) \
+    SYSCALL_STUB( NtAlpcCreatePort ) \
+    SYSCALL_STUB( NtAlpcCreatePortSection ) \
+    SYSCALL_STUB( NtAlpcCreateResourceReserve ) \
+    SYSCALL_STUB( NtAlpcCreateSectionView ) \
+    SYSCALL_STUB( NtAlpcCreateSecurityContext ) \
+    SYSCALL_STUB( NtAlpcDeletePortSection ) \
+    SYSCALL_STUB( NtAlpcDeleteResourceReserve ) \
+    SYSCALL_STUB( NtAlpcDeleteSectionView ) \
+    SYSCALL_STUB( NtAlpcDeleteSecurityContext ) \
+    SYSCALL_STUB( NtAlpcDisconnectPort ) \
+    SYSCALL_STUB( NtAlpcImpersonateClientContainerOfPort ) \
+    SYSCALL_STUB( NtAlpcImpersonateClientOfPort ) \
+    SYSCALL_STUB( NtAlpcOpenSenderProcess ) \
+    SYSCALL_STUB( NtAlpcOpenSenderThread ) \
+    SYSCALL_STUB( NtAlpcQueryInformation ) \
+    SYSCALL_STUB( NtAlpcQueryInformationMessage ) \
+    SYSCALL_STUB( NtAlpcRevokeSecurityContext ) \
+    SYSCALL_STUB( NtAlpcSendWaitReceivePort ) \
+    SYSCALL_STUB( NtAlpcSetInformation ) \
     SYSCALL_STUB( NtApphelpCacheControl ) \
+    SYSCALL_STUB( NtAssociateWaitCompletionPacket ) \
+    SYSCALL_STUB( NtCallEnclave ) \
+    SYSCALL_STUB( NtCancelTimer2 ) \
+    SYSCALL_STUB( NtCancelWaitCompletionPacket ) \
+    SYSCALL_STUB( NtChangeProcessState ) \
+    SYSCALL_STUB( NtChangeThreadState ) \
+    SYSCALL_STUB( NtCommitComplete ) \
+    SYSCALL_STUB( NtCommitEnlistment ) \
+    SYSCALL_STUB( NtCommitRegistryTransaction ) \
+    SYSCALL_STUB( NtCompactKeys ) \
+    SYSCALL_STUB( NtCompareSigningLevels ) \
+    SYSCALL_STUB( NtCompressKey ) \
+    SYSCALL_STUB( NtCopyFileChunk ) \
+    SYSCALL_STUB( NtCreateCpuPartition ) \
+    SYSCALL_STUB( NtCreateCrossVmEvent ) \
+    SYSCALL_STUB( NtCreateCrossVmMutant ) \
+    SYSCALL_STUB( NtCreateDirectoryObjectEx ) \
+    SYSCALL_STUB( NtCreateEnclave ) \
+    SYSCALL_STUB( NtCreateEnlistment ) \
+    SYSCALL_STUB( NtCreateEventPair ) \
+    SYSCALL_STUB( NtCreateIRTimer ) \
+    SYSCALL_STUB( NtCreateIoRing ) \
+    SYSCALL_STUB( NtCreateJobSet ) \
+    SYSCALL_STUB( NtCreatePartition ) \
+    SYSCALL_STUB( NtCreatePrivateNamespace ) \
+    SYSCALL_STUB( NtCreateProcess ) \
     SYSCALL_STUB( NtCreateProcessEx ) \
+    SYSCALL_STUB( NtCreateProcessStateChange ) \
+    SYSCALL_STUB( NtCreateProfile ) \
+    SYSCALL_STUB( NtCreateProfileEx ) \
+    SYSCALL_STUB( NtCreateRegistryTransaction ) \
+    SYSCALL_STUB( NtCreateResourceManager ) \
+    SYSCALL_STUB( NtCreateThreadStateChange ) \
+    SYSCALL_STUB( NtCreateTimer2 ) \
+    SYSCALL_STUB( NtCreateTokenEx ) \
+    SYSCALL_STUB( NtCreateTransactionManager ) \
+    SYSCALL_STUB( NtCreateWaitCompletionPacket ) \
+    SYSCALL_STUB( NtCreateWaitablePort ) \
+    SYSCALL_STUB( NtCreateWnfStateName ) \
+    SYSCALL_STUB( NtCreateWorkerFactory ) \
+    SYSCALL_STUB( NtDeleteBootEntry ) \
+    SYSCALL_STUB( NtDeleteDriverEntry ) \
+    SYSCALL_STUB( NtDeleteObjectAuditAlarm ) \
+    SYSCALL_STUB( NtDeletePrivateNamespace ) \
+    SYSCALL_STUB( NtDeleteWnfStateData ) \
+    SYSCALL_STUB( NtDeleteWnfStateName ) \
+    SYSCALL_STUB( NtDirectGraphicsCall ) \
+    SYSCALL_STUB( NtDisableLastKnownGood ) \
+    SYSCALL_STUB( NtDrawText ) \
+    SYSCALL_STUB( NtEnableLastKnownGood ) \
+    SYSCALL_STUB( NtEnumerateBootEntries ) \
+    SYSCALL_STUB( NtEnumerateDriverEntries ) \
+    SYSCALL_STUB( NtEnumerateSystemEnvironmentValuesEx ) \
+    SYSCALL_STUB( NtEnumerateTransactionObject ) \
+    SYSCALL_STUB( NtExtendSection ) \
+    SYSCALL_STUB( NtFilterBootOption ) \
+    SYSCALL_STUB( NtFilterTokenEx ) \
+    SYSCALL_STUB( NtFlushInstallUILanguage ) \
+    SYSCALL_STUB( NtFlushWriteBuffer ) \
+    SYSCALL_STUB( NtFreeUserPhysicalPages ) \
+    SYSCALL_STUB( NtFreezeRegistry ) \
+    SYSCALL_STUB( NtFreezeTransactions ) \
+    SYSCALL_STUB( NtGetCachedSigningLevel ) \
+    SYSCALL_STUB( NtGetCompleteWnfStateSubscription ) \
+    SYSCALL_STUB( NtGetCurrentProcessorNumberEx ) \
+    SYSCALL_STUB( NtGetDevicePowerState ) \
+    SYSCALL_STUB( NtGetMUIRegistryInfo ) \
+    SYSCALL_STUB( NtGetNotificationResourceManager ) \
+    SYSCALL_STUB( NtImpersonateThread ) \
+    SYSCALL_STUB( NtInitializeEnclave ) \
+    SYSCALL_STUB( NtInitializeRegistry ) \
+    SYSCALL_STUB( NtIsSystemResumeAutomatic ) \
+    SYSCALL_STUB( NtIsUILanguageComitted ) \
+    SYSCALL_STUB( NtLoadEnclaveData ) \
+    SYSCALL_STUB( NtLoadKey3 ) \
+    SYSCALL_STUB( NtLockProductActivationKeys ) \
+    SYSCALL_STUB( NtLockRegistryKey ) \
+    SYSCALL_STUB( NtManageHotPatch ) \
+    SYSCALL_STUB( NtManagePartition ) \
+    SYSCALL_STUB( NtManageWobTicket ) \
+    SYSCALL_STUB( NtMapCMFModule ) \
+    SYSCALL_STUB( NtMapUserPhysicalPages ) \
     SYSCALL_STUB( NtMapUserPhysicalPagesScatter ) \
+    SYSCALL_STUB( NtModifyBootEntry ) \
+    SYSCALL_STUB( NtModifyDriverEntry ) \
+    SYSCALL_STUB( NtNotifyChangeDirectoryFileEx ) \
+    SYSCALL_STUB( NtNotifyChangeSession ) \
+    SYSCALL_STUB( NtOpenCpuPartition ) \
+    SYSCALL_STUB( NtOpenEnlistment ) \
+    SYSCALL_STUB( NtOpenEventPair ) \
+    SYSCALL_STUB( NtOpenObjectAuditAlarm ) \
+    SYSCALL_STUB( NtOpenPartition ) \
+    SYSCALL_STUB( NtOpenPrivateNamespace ) \
+    SYSCALL_STUB( NtOpenRegistryTransaction ) \
+    SYSCALL_STUB( NtOpenResourceManager ) \
+    SYSCALL_STUB( NtOpenSession ) \
+    SYSCALL_STUB( NtOpenTransaction ) \
+    SYSCALL_STUB( NtOpenTransactionManager ) \
+    SYSCALL_STUB( NtPlugPlayControl ) \
+    SYSCALL_STUB( NtPrePrepareComplete ) \
+    SYSCALL_STUB( NtPrePrepareEnlistment ) \
+    SYSCALL_STUB( NtPrepareComplete ) \
+    SYSCALL_STUB( NtPrepareEnlistment ) \
+    SYSCALL_STUB( NtPrivilegeObjectAuditAlarm ) \
+    SYSCALL_STUB( NtPrivilegedServiceAuditAlarm ) \
+    SYSCALL_STUB( NtPropagationComplete ) \
+    SYSCALL_STUB( NtPropagationFailed ) \
+    SYSCALL_STUB( NtPssCaptureVaSpaceBulk ) \
+    SYSCALL_STUB( NtQueryAuxiliaryCounterFrequency ) \
+    SYSCALL_STUB( NtQueryBootEntryOrder ) \
+    SYSCALL_STUB( NtQueryBootOptions ) \
+    SYSCALL_STUB( NtQueryDebugFilterState ) \
+    SYSCALL_STUB( NtQueryDirectoryFileEx ) \
+    SYSCALL_STUB( NtQueryDriverEntryOrder ) \
+    SYSCALL_STUB( NtQueryInformationByName ) \
+    SYSCALL_STUB( NtQueryInformationCpuPartition ) \
+    SYSCALL_STUB( NtQueryInformationEnlistment ) \
+    SYSCALL_STUB( NtQueryInformationPort ) \
+    SYSCALL_STUB( NtQueryInformationResourceManager ) \
+    SYSCALL_STUB( NtQueryInformationTransaction ) \
+    SYSCALL_STUB( NtQueryInformationTransactionManager ) \
+    SYSCALL_STUB( NtQueryInformationWorkerFactory ) \
+    SYSCALL_STUB( NtQueryIntervalProfile ) \
+    SYSCALL_STUB( NtQueryIoRingCapabilities ) \
+    SYSCALL_STUB( NtQueryOpenSubKeys ) \
+    SYSCALL_STUB( NtQueryOpenSubKeysEx ) \
+    SYSCALL_STUB( NtQueryPortInformationProcess ) \
+    SYSCALL_STUB( NtQueryQuotaInformationFile ) \
+    SYSCALL_STUB( NtQuerySecurityAttributesToken ) \
+    SYSCALL_STUB( NtQuerySecurityPolicy ) \
+    SYSCALL_STUB( NtQueryWnfStateData ) \
+    SYSCALL_STUB( NtQueryWnfStateNameInformation ) \
+    SYSCALL_STUB( NtReadOnlyEnlistment ) \
+    SYSCALL_STUB( NtReadVirtualMemoryEx ) \
+    SYSCALL_STUB( NtRecoverEnlistment ) \
+    SYSCALL_STUB( NtRecoverResourceManager ) \
+    SYSCALL_STUB( NtRecoverTransactionManager ) \
+    SYSCALL_STUB( NtRegisterProtocolAddressInformation ) \
+    SYSCALL_STUB( NtReleaseWorkerFactoryWorker ) \
+    SYSCALL_STUB( NtRenameTransactionManager ) \
+    SYSCALL_STUB( NtReplacePartitionUnit ) \
+    SYSCALL_STUB( NtReplyWaitReplyPort ) \
+    SYSCALL_STUB( NtRequestPort ) \
+    SYSCALL_STUB( NtRevertContainerImpersonation ) \
+    SYSCALL_STUB( NtRollbackComplete ) \
+    SYSCALL_STUB( NtRollbackEnlistment ) \
+    SYSCALL_STUB( NtRollbackRegistryTransaction ) \
+    SYSCALL_STUB( NtRollforwardTransactionManager ) \
+    SYSCALL_STUB( NtSaveKeyEx ) \
+    SYSCALL_STUB( NtSaveMergedKeys ) \
+    SYSCALL_STUB( NtSerializeBoot ) \
+    SYSCALL_STUB( NtSetBootEntryOrder ) \
+    SYSCALL_STUB( NtSetBootOptions ) \
+    SYSCALL_STUB( NtSetCachedSigningLevel ) \
+    SYSCALL_STUB( NtSetCachedSigningLevel2 ) \
+    SYSCALL_STUB( NtSetDefaultHardErrorPort ) \
+    SYSCALL_STUB( NtSetDriverEntryOrder ) \
+    SYSCALL_STUB( NtSetEventEx ) \
+    SYSCALL_STUB( NtSetHighEventPair ) \
+    SYSCALL_STUB( NtSetHighWaitLowEventPair ) \
+    SYSCALL_STUB( NtSetIRTimer ) \
+    SYSCALL_STUB( NtSetInformationCpuPartition ) \
+    SYSCALL_STUB( NtSetInformationEnlistment ) \
+    SYSCALL_STUB( NtSetInformationIoRing ) \
+    SYSCALL_STUB( NtSetInformationResourceManager ) \
+    SYSCALL_STUB( NtSetInformationSymbolicLink ) \
+    SYSCALL_STUB( NtSetInformationTransaction ) \
+    SYSCALL_STUB( NtSetInformationTransactionManager ) \
+    SYSCALL_STUB( NtSetInformationWorkerFactory ) \
+    SYSCALL_STUB( NtSetLowEventPair ) \
+    SYSCALL_STUB( NtSetLowWaitHighEventPair ) \
+    SYSCALL_STUB( NtSetQuotaInformationFile ) \
+    SYSCALL_STUB( NtSetSystemEnvironmentValue ) \
+    SYSCALL_STUB( NtSetSystemEnvironmentValueEx ) \
+    SYSCALL_STUB( NtSetSystemPowerState ) \
+    SYSCALL_STUB( NtSetTimer2 ) \
+    SYSCALL_STUB( NtSetTimerEx ) \
+    SYSCALL_STUB( NtSetUuidSeed ) \
+    SYSCALL_STUB( NtSetWnfProcessNotificationEvent ) \
+    SYSCALL_STUB( NtShutdownWorkerFactory ) \
+    SYSCALL_STUB( NtSinglePhaseReject ) \
+    SYSCALL_STUB( NtStartProfile ) \
+    SYSCALL_STUB( NtStopProfile ) \
+    SYSCALL_STUB( NtSubmitIoRing ) \
+    SYSCALL_STUB( NtSubscribeWnfStateChange ) \
+    SYSCALL_STUB( NtTerminateEnclave ) \
+    SYSCALL_STUB( NtThawRegistry ) \
+    SYSCALL_STUB( NtThawTransactions ) \
     SYSCALL_STUB( NtTraceEvent ) \
+    SYSCALL_STUB( NtTranslateFilePath ) \
+    SYSCALL_STUB( NtUmsThreadYield ) \
+    SYSCALL_STUB( NtUnloadKey2 ) \
+    SYSCALL_STUB( NtUnloadKeyEx ) \
+    SYSCALL_STUB( NtUnsubscribeWnfStateChange ) \
+    SYSCALL_STUB( NtUpdateWnfStateData ) \
+    SYSCALL_STUB( NtVdmControl ) \
     SYSCALL_STUB( NtWaitForMultipleObjects32 ) \
-    SYSCALL_STUB( NtWorkerFactoryWorkerReady )
+    SYSCALL_STUB( NtWaitForWorkViaWorkerFactory ) \
+    SYSCALL_STUB( NtWaitHighEventPair ) \
+    SYSCALL_STUB( NtWaitLowEventPair ) \
+    SYSCALL_STUB( NtWorkerFactoryWorkerReady ) \
+    SYSCALL_STUB( NtWow64CallFunction64 ) \
+    SYSCALL_STUB( NtWow64CsrAllocateCaptureBuffer ) \
+    SYSCALL_STUB( NtWow64CsrAllocateMessagePointer ) \
+    SYSCALL_STUB( NtWow64CsrCaptureMessageBuffer ) \
+    SYSCALL_STUB( NtWow64CsrCaptureMessageString ) \
+    SYSCALL_STUB( NtWow64CsrClientCallServer ) \
+    SYSCALL_STUB( NtWow64CsrClientConnectToServer ) \
+    SYSCALL_STUB( NtWow64CsrFreeCaptureBuffer ) \
+    SYSCALL_STUB( NtWow64CsrGetProcessId ) \
+    SYSCALL_STUB( NtWow64CsrIdentifyAlertableThread ) \
+    SYSCALL_STUB( NtWow64CsrVerifyRegion ) \
+    SYSCALL_STUB( NtWow64DebuggerCall ) \
+    SYSCALL_STUB( NtWow64GetCurrentProcessorNumber ) \
+    SYSCALL_STUB( NtWow64GetCurrentProcessorNumberEx )
 #define SYSCALL_ENTRY_NtQueryInformationProcess(id,name,args) SYSCALL_ENTRY(id,name,args)
 #define SYSCALL_ENTRY_NtQuerySystemTime(id,name,args) SYSCALL_ENTRY(id,name,args)
